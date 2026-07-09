@@ -1,0 +1,95 @@
+# SECOM — Catching Rare Bad Wafers Under Severe Drift (L1: static snapshot)
+
+## Business problem
+
+A wafer test station records ~590 sensor readings per wafer; only **6.6%**
+of wafers fail. Every escaped bad wafer costs roughly **100× more** than
+needlessly re-inspecting a good one (scrap downstream, RMA, customer risk vs
+one extra metrology slot). The job: rank wafers by risk so that limited
+re-inspection capacity is spent where fails actually are — and know **when
+the model itself has gone stale**.
+
+Narrative order: problem → cost → method → decision. Never data → model → AUC.
+
+## What was done
+
+1. **EDA** — missingness across sensors, weekly fail rate over time
+   (`figures/eda_missingness_and_fail_over_time.png`).
+2. **Preprocessing, fit on train only** — drop sensors >40% missing or
+   near-constant (590 → 444), median impute, standardize. All statistics
+   fit on the training window and only *applied* to test.
+3. **SPC baseline first** — Hotelling T² on PCA scores of in-control wafers,
+   UCL at α=0.01 (`figures/spc_hotelling_t2.png`). This is what a fab
+   engineer tries first, so it is the bar ML has to clear.
+4. **Temporal split** — first 70% (Jul–Sep 2008) train, last 30% (Oct) test.
+   The last 30% of *train* is a validation window used only to choose the
+   operating threshold; the final model is refit on the full training period.
+5. **Models** — L1 logistic (class-weighted) and XGBoost
+   (`scale_pos_weight`), both cost-sensitive.
+6. **Threshold from the cost curve, never 0.5** —
+   (`figures/cost_vs_threshold.png`).
+7. **Drift monitoring** — PSI of each test segment against the training
+   window, with a retraining trigger (`figures/drift_psi_segments.png`).
+
+Run it: `python 01_secom/download_data.py && python 01_secom/run_pipeline.py`
+(tables land in `outputs/`).
+
+## Results (test period, Oct 2008)
+
+| model | PR-AUC | recall | FPR | cost/wafer | capture@20% |
+|---|---|---|---|---|---|
+| Policy: pass all | — | 0.00 | 0.00 | 5.53 | 0.00 |
+| Policy: inspect everything | — | 1.00 | 1.00 | 0.94 | 0.20 (random) |
+| SPC Hotelling T² | 0.060 | 0.08 | 0.11 | 5.21 | 0.19 |
+| Logistic L1 (balanced) | 0.085 | 0.42 | 0.34 | 3.52 | 0.19 |
+| XGBoost (cost-sensitive) | 0.072 | 0.38 | 0.37 | 3.75 | 0.27 |
+
+Test-period fail prevalence is 5.5%, so a random ranker scores PR-AUC ≈ 0.055.
+
+## The honest headline: drift dominates
+
+The models' edge over random is modest — **and the drift analysis says
+exactly why**. In every one of three test segments, 55–66% of sensors
+exceed PSI 0.25 ("action" band) versus the training window; the retraining
+trigger fires immediately (`outputs/drift_segments.csv`). A model trained
+on July–September is being asked to score an October process that has
+visibly moved.
+
+That is the production-ML lesson this sub-project is built around:
+
+- Most published SECOM scores use random splits (future leaks into train)
+  and SMOTE applied outside CV. Under an honest temporal split the problem
+  is much harder — the gap between the two *is* the leakage.
+- The deliverable is therefore not one AUC but a **monitor + trigger
+  loop**: PSI per segment → trigger when >10% of sensors are in the action
+  band → retrain on a rolling window. Under drift this dominates any
+  one-shot model choice.
+
+## Decision guidance (explainability → actionability)
+
+- With FN:FP = 100:1 at 6% prevalence, "inspect everything" is the cost
+  floor — so the real constraint is **inspection capacity**, reported as
+  capture@20%: fails caught if only the riskiest 20% of wafers can be
+  re-inspected (XGBoost: 27% vs 20% random; modest, for the drift reasons
+  above).
+- SPC T² catches only 8% of fails at 11% false alarms: the fails are not
+  global multivariate outliers, which justifies supervised ML over pure SPC.
+- Threshold sits at the cost-curve minimum chosen on validation (dashed
+  lines in `figures/cost_vs_threshold.png`), not at 0.5.
+
+## Why these metrics
+
+- **PR-AUC** not ROC-AUC: at 6% prevalence ROC-AUC is inflated by the easy
+  negatives. **Accuracy is banned** — predicting "all pass" scores 94%.
+- **Expected cost** turns the confusion matrix into money, making threshold
+  choice a business decision.
+- **capture@20%** answers the operator's actual question: "I can re-check
+  N wafers per shift — how many fails does that catch?"
+
+## Known limits / next (M4)
+
+- Sensors are anonymized → the correlation network planned for M4 is a
+  data-driven sensor network, **not** a process flow graph (that story
+  belongs to Bosch).
+- M4 adds graphical-lasso network hub feature selection vs mutual-info
+  top-k, and per-sensor drift attribution.
