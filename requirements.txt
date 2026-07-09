@@ -1,0 +1,13 @@
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+xgboost>=2.0
+lightgbm>=4.0
+scipy>=1.11
+statsmodels>=0.14
+shap>=0.45
+networkx>=3.2
+matplotlib>=3.8
+seaborn>=0.13
+torch>=2.2          # M4: sequence models & GNN
+# torch-geometric   # M4: install per official instructions when starting Bosch GNN

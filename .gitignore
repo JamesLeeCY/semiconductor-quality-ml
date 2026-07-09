@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+
+# raw data is downloaded by scripts, not committed
+01_secom/data/
+02_phm_cmp/data/
+03_bosch/data/
+*.zip
+*.7z
