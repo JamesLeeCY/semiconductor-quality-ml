@@ -91,10 +91,45 @@ That is the production-ML lesson this sub-project is built around:
 - **capture@20%** answers the operator's actual question: "I can re-check
   N wafers per shift — how many fails does that catch?"
 
-## Known limits / next (M4)
+## Sensor correlation network (M4) — and why it changes nothing
 
-- Sensors are anonymized → the correlation network planned for M4 is a
-  data-driven sensor network, **not** a process flow graph (that story
-  belongs to Bosch).
-- M4 adds graphical-lasso network hub feature selection vs mutual-info
-  top-k, and per-sensor drift attribution.
+[sensor_network.py](sensor_network.py) builds a correlation network over the
+444 surviving sensors using the standard fMRI functional-connectivity recipe:
+correlate every pair, keep the strongest 5% of edges (proportional
+thresholding), rank nodes by degree centrality, call the top ones hubs. Fit
+on the training window only, since the network is part of the model.
+
+![sensor correlation network](figures/sensor_correlation_network.png)
+
+**This is a data-driven correlation network, not a process flow graph.** The
+sensors are anonymized; nothing here says which process step any of them
+belongs to. The genuine process-flow story lives in [03_bosch](../03_bosch/).
+
+The network is real — s103, s058, s059 and s062 sit at 76–83 connections
+each, far above the rest. The useful question is whether hub-ness makes them
+*better features*, tested against mutual-information top-k and, critically,
+against **randomly chosen subsets of the same size**:
+
+![feature selection comparison](figures/feature_selection_comparison.png)
+
+| k | network hubs | mutual info top-k | random control (mean ± sd) |
+|---|---|---|---|
+| 10 | 0.053 | 0.045 | 0.069 ± 0.019 |
+| 20 | 0.070 | 0.051 | 0.069 ± 0.024 |
+| 30 | 0.053 | 0.054 | 0.068 ± 0.019 |
+| 50 | 0.058 | 0.091 | 0.067 ± 0.016 |
+| 80 | 0.057 | 0.064 | 0.094 ± 0.048 |
+| 120 | 0.062 | 0.066 | 0.071 ± 0.013 |
+
+(PR-AUC on the test period; all 444 features scores 0.074.)
+
+**Neither principled method beats picking sensors at random.** At every k,
+both sit inside ±1 sd of the random control, and nothing beats simply keeping
+all 444 features. The k=50 mutual-information value of 0.091 looks like a win
+until you notice the random control reaches 0.094 on its own at k=80.
+
+Without the random control this section would have reported "network hub
+selection beats mutual information at k=20" and been wrong. With ~26 positive
+cases in the test window and the drift documented above, differences of this
+size are noise. The honest conclusion is that on SECOM the network is a
+description of the measurement system, not a feature-selection tool.

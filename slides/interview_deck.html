@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semiconductor Quality ML — 10 minute deck</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1b1f24; --muted: #5b6570; --line: #dfe3e8;
+    --accent: #b3261e; --accent2: #1f5c8b; --ok: #1e7d54;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171a; --fg:#e8eaed; --muted:#9aa4ae; --line:#2c3238;
+            --accent:#ff6b5e; --accent2:#6db3e8; --ok:#4fc98a; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif; }
+  #deck { height:100vh; overflow:hidden; position:relative; }
+  .slide { position:absolute; inset:0; padding:3.2vh 4vw 7vh; overflow-y:auto;
+    display:none; animation: fade .18s ease; }
+  .slide.on { display:block; }
+  @keyframes fade { from {opacity:0} to {opacity:1} }
+  h1 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); margin:0 0 .2em; line-height:1.15; }
+  h2 { font-size: clamp(1.15rem, 2.1vw, 1.6rem); margin:0 0 .5em; font-weight:650; }
+  .kicker { color:var(--muted); font-size:.82rem; letter-spacing:.09em;
+    text-transform:uppercase; margin-bottom:.5em; }
+  p, li { font-size: clamp(.9rem, 1.25vw, 1.02rem); line-height:1.55; }
+  ul { margin:.4em 0 .8em 1.1em; padding:0; }
+  li { margin:.3em 0; }
+  .lead { font-size: clamp(1.05rem, 1.9vw, 1.4rem); line-height:1.5; max-width:46em; }
+  .cols { display:grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr));
+    gap:1.4em; align-items:start; }
+  figure { margin:.5em 0; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  figcaption { color:var(--muted); font-size:.78rem; margin-top:.4em; }
+  table { border-collapse:collapse; width:100%; font-size:.86rem; margin:.5em 0; }
+  th, td { text-align:left; padding:.42em .6em; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:.78rem;
+    text-transform:uppercase; letter-spacing:.05em; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; font-family:var(--mono); }
+  .win { color:var(--ok); font-weight:700; }
+  .bad { color:var(--accent); font-weight:700; }
+  code { font-family:var(--mono); font-size:.9em; background:rgba(127,127,127,.13);
+    padding:.1em .35em; border-radius:3px; }
+  .big { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight:750; line-height:1;
+    font-variant-numeric: tabular-nums; }
+  .big.accent { color:var(--accent); }
+  .stat { border-left:3px solid var(--accent); padding-left:.9em; margin:.7em 0; }
+  .stat .label { color:var(--muted); font-size:.82rem; margin-top:.25em; }
+  .note { border-left:3px solid var(--accent2); padding:.5em .9em; margin:.8em 0;
+    background:rgba(127,127,127,.07); border-radius:0 4px 4px 0; }
+  .note strong { color:var(--accent2); }
+  nav { position:absolute; bottom:0; left:0; right:0; height:5.4vh;
+    display:flex; align-items:center; gap:1em; padding:0 4vw;
+    border-top:1px solid var(--line); background:var(--bg); font-size:.78rem;
+    color:var(--muted); }
+  nav button { font:inherit; color:inherit; background:none; border:1px solid var(--line);
+    border-radius:4px; padding:.25em .7em; cursor:pointer; }
+  nav button:hover { border-color:var(--muted); }
+  #bar { flex:1; height:3px; background:var(--line); border-radius:2px; overflow:hidden; }
+  #barfill { height:100%; background:var(--accent); transition:width .2s; }
+  .timing { font-family:var(--mono); }
+  @media print {
+    #deck { height:auto; overflow:visible; }
+    .slide { display:block !important; position:static; page-break-after:always;
+             min-height:96vh; }
+    nav { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide on">
+  <div class="kicker">Chun-Yi Lee · portfolio · <span class="timing">1 min</span></div>
+  <h1>Pick the method the data structure calls for</h1>
+  <p class="lead">Three public manufacturing datasets, three different data
+  structures, three deliberately different strategies — not one technique
+  applied three times.</p>
+  <table style="max-width:60em">
+    <tr><th>Layer</th><th>Dataset</th><th>Structure</th><th>Method</th></tr>
+    <tr><td><strong>L1</strong></td><td>SECOM</td>
+        <td>one wafer = a static snapshot</td>
+        <td>imbalanced classification + drift monitoring</td></tr>
+    <tr><td><strong>L2</strong></td><td>PHM 2016 CMP</td>
+        <td>one wafer = an in-process trajectory</td>
+        <td>time-series virtual metrology</td></tr>
+    <tr><td><strong>L3</strong></td><td>Bosch</td>
+        <td>one product = a path across stations</td>
+        <td>process flow graph + attribution</td></tr>
+  </table>
+  <div class="note"><strong>What came out of it:</strong> a single finding
+  that ties all three together — <em>drift is not automatic. It is what
+  happens to the part of the process you did not measure.</em></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The through-line</div>
+  <h1>Does what I learned still hold next month?</h1>
+  <div class="cols">
+    <div>
+      <h2>SECOM — no</h2>
+      <p>Weekly fail rate falls <strong>23% → 1–5%</strong> over three months.
+      55–66% of sensors exceed the PSI action threshold in every test segment.
+      The retraining trigger fires immediately.</p>
+    </div>
+    <div>
+      <h2>Bosch — no, seductively</h2>
+      <p>A path's historical fail rate ranks <strong>first of 263 features</strong>
+      by importance — and still degrades out-of-time ranking. Train-vs-test
+      correlation: Spearman <strong>ρ = 0.09 (p = 0.36)</strong>.</p>
+    </div>
+    <div>
+      <h2>PHM CMP — yes</h2>
+      <p>Error does <em>not</em> grow with tool wear. The most-worn quartile is
+      the most accurate, because consumable usage is an <strong>input
+      feature</strong> the model already learned.</p>
+    </div>
+  </div>
+  <div class="note">The difference is not model class. It is whether the
+  degradation axis was itself measured and fed to the model.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L1 · SECOM · <span class="timing">2 min</span></div>
+  <h1>Rare bad wafers, and a factory that keeps moving</h1>
+  <div class="cols">
+    <div>
+      <p><strong>Problem.</strong> 590 sensors per wafer, 6.6% fail. An escaped
+      bad wafer costs ~100× a needless re-inspection. Rank wafers so limited
+      re-inspection capacity lands where failures are.</p>
+      <p><strong>SPC first.</strong> A fab engineer reaches for a control chart,
+      so that is the bar: Hotelling T² on PCA scores catches <strong>8% of
+      failures at 11% false alarms</strong>. Failures are not global
+      multivariate outliers — which is what justifies supervised ML.</p>
+      <p><strong>Threshold from cost, never 0.5.</strong> The operating point is
+      the minimum of the expected-cost curve, chosen on a validation window
+      inside training.</p>
+      <div class="stat"><span class="big accent">55–66%</span>
+        <div class="label">of sensors past the PSI 0.25 action band, in every
+        test segment</div></div>
+    </div>
+    <div>
+      <figure><img src="../01_secom/figures/cost_vs_threshold.png"
+        alt="Expected cost per wafer against decision threshold for two models">
+      <figcaption>Cost-optimal thresholds sit at 0.01–0.21, nowhere near the
+      0.5 default.</figcaption></figure>
+      <figure><img src="../01_secom/figures/eda_missingness_and_fail_over_time.png"
+        alt="Sensor missingness histogram and weekly fail rate over three months">
+      <figcaption>The yield ramp: the model is calibrated to a factory that no
+      longer exists by the time it is scored.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L1 · SECOM · the negative result</div>
+  <h1>The control that stopped me reporting a fake win</h1>
+  <div class="cols">
+    <div>
+      <p>I built the sensor correlation network with the standard fMRI
+      functional-connectivity recipe — correlate all pairs, keep the strongest
+      5% of edges, rank by degree centrality — then tested whether hub sensors
+      make better features than mutual-information top-k.</p>
+      <p><strong>And against randomly chosen subsets of the same size.</strong></p>
+      <p>Neither principled method beats random at any <em>k</em>. Both sit
+      inside ±1 sd of the random control everywhere. Nothing beats keeping all
+      444 features.</p>
+      <div class="note">Without the random control this slide would have said
+      "network hubs beat mutual information at k=20" — and been wrong. The
+      k=50 mutual-info spike is matched by the random control's own spike
+      at k=80.</div>
+      <p class="label" style="color:var(--muted);font-size:.84rem">Honest label:
+      this is a data-driven correlation network, not a process flow graph.
+      SECOM's sensors are anonymized. The process-flow story is Bosch's.</p>
+    </div>
+    <div>
+      <figure><img src="../01_secom/figures/feature_selection_comparison.png"
+        alt="PR-AUC and capture@20% against number of features for three selection methods">
+      <figcaption>Grey band = ±1 sd across 10 random subsets. It swallows both
+      principled methods.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L2 · PHM 2016 CMP · <span class="timing">3 min</span></div>
+  <h1>Virtual metrology: measure fewer wafers, catch bad polish sooner</h1>
+  <div class="cols">
+    <div>
+      <p><strong>Problem.</strong> Measuring material removal rate is slow and
+      occupies metrology capacity, and the answer arrives after the run. If the
+      in-process trace predicts it, most wafers skip physical measurement.</p>
+      <p><strong>The data was supposed to be gone.</strong> phmsociety.org now
+      404s its own download links and the official test labels ship as
+      <code>?</code>. I recovered the trajectories from the Internet Archive and
+      found the withheld test labels published separately — 424
+      <code>(WAFER_ID, STAGE)</code> keys matching the official test set
+      <strong>exactly</strong>. So this is scored on the real competition test
+      set, not a holdout I invented.</p>
+      <div class="stat"><span class="big">MSE 6.24</span>
+        <div class="label">MAE 1.82 · R² 0.993 · official 424-run test set</div></div>
+      <div class="note"><strong>The deflated number.</strong> MRR is bimodal;
+      separating the two clusters is easy and inflates R². Within the main
+      cluster it is <strong>R² 0.897, MAE 1.93</strong>. That is the number
+      I quote.</div>
+    </div>
+    <div>
+      <figure><img src="../02_phm_cmp/figures/sensor_trajectories.png"
+        alt="Six process signals across twelve runs each for stage A and stage B">
+      <figcaption>Multi-phase polishing recipes with distinct step structure —
+      this is why L2 is a time-series problem and not another table.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L2 · PHM CMP · the hypothesis that failed</div>
+  <h1>Tool ageing did not degrade the model — and that is the finding</h1>
+  <div class="cols">
+    <div>
+      <p>The expectation: as the polishing pad and dresser wear, prediction
+      error grows, motivating a retraining trigger on accumulated hours.</p>
+      <table>
+        <tr><th>Polishing-table wear</th><th class="num">n</th>
+            <th class="num">MSE</th><th class="num">MAE</th></tr>
+        <tr><td>Q1 fresh</td><td class="num">106</td>
+            <td class="num bad">8.93</td><td class="num">2.16</td></tr>
+        <tr><td>Q2</td><td class="num">106</td>
+            <td class="num">5.27</td><td class="num">1.79</td></tr>
+        <tr><td>Q3</td><td class="num">106</td>
+            <td class="num">7.43</td><td class="num">1.90</td></tr>
+        <tr><td>Q4 worn</td><td class="num">106</td>
+            <td class="num win">3.32</td><td class="num win">1.44</td></tr>
+      </table>
+      <p>The most-worn quartile is the <em>most</em> accurate. Consumable usage
+      is an input feature, so the model learned the wear effect rather than
+      decaying with it.</p>
+      <div class="note"><strong>Consequence for production.</strong> The
+      retraining trigger here should watch for operating conditions outside the
+      trained range — new recipes, usage beyond the observed span — not
+      accumulated hours.</div>
+    </div>
+    <div>
+      <figure><img src="../02_phm_cmp/figures/vm_performance.png"
+        alt="Predicted vs actual MRR, error by wear quartile, and model comparison">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L3 · Bosch · <span class="timing">3 min</span></div>
+  <h1>From predicting failures to locating them</h1>
+  <p class="lead">Nothing in the data says the stations are connected. Column
+  names (<code>L3_S36_F3939</code>) encode line and station; date columns encode
+  the order a product visited them. Those two together are the edge list.</p>
+  <figure><img src="../03_bosch/figures/process_flow_graph.png"
+    alt="Reconstructed Bosch production flow graph with a ranked station fail-rate panel">
+  <figcaption>52 stations · 243 transitions · 7,927 production paths, rebuilt
+  from 1.18M products.</figcaption></figure>
+  <div class="cols">
+    <div><div class="stat"><span class="big accent">7.8×</span>
+      <div class="label">L3_S32 fails at 4.51% vs 0.58% overall, across 24,543
+      products. No other station exceeds 1.5×.</div></div></div>
+    <div><div class="stat"><span class="big">1.28%</span>
+      <div class="label">fail rate for products routed L1_S24 → L3_S29, skipping
+      the L2 inspection stations — roughly double the 0.67% of the otherwise
+      identical route through L2_S26.</div></div></div>
+  </div>
+  <div class="note"><strong>Honest framing:</strong> Bosch is automotive, not
+  semiconductor. It is the public dataset whose schema encodes a complete
+  production-line structure. A fab's process flow has the same shape, so the
+  method transfers even though the parts do not.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L3 · Bosch · the result I am proudest of</div>
+  <h1>The graph features looked like a 43% win. They were not.</h1>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>model</th><th class="num">MCC @val</th><th class="num">MCC @oracle</th>
+            <th class="num">PR-AUC</th><th class="num">capture@20%</th></tr>
+        <tr><td>A: station aggregates</td><td class="num">0.069</td>
+            <td class="num win">0.112</td><td class="num win">0.024</td>
+            <td class="num win">0.287</td></tr>
+        <tr><td>B: + path &amp; graph features</td><td class="num bad">0.099</td>
+            <td class="num">0.102</td><td class="num">0.018</td>
+            <td class="num">0.272</td></tr>
+      </table>
+      <p>MCC needs a threshold. At the <em>oracle</em> threshold — the best
+      either model could reach on test — the model <strong>without</strong>
+      graph features wins, and every threshold-free metric agrees.
+      <code>path_risk</code> still ranked first of 263 features by gain.</p>
+      <p><strong>Why:</strong> a path family's historical fail rate does not
+      carry forward. Across 108 families with ≥200 products in both windows,
+      Pearson r = 0.23, <strong>Spearman ρ = 0.09 (p = 0.36)</strong>, while
+      prevalence drifts 0.66% → 0.40%. The encoding memorised a level, not a
+      property.</p>
+      <div class="note">Feature importance measures what a model leaned on —
+      not whether leaning helped. The process graph earns its keep as an
+      <strong>attribution instrument</strong>, not a feature generator. Which
+      is fine: attribution is what the fab actually wants.</div>
+    </div>
+    <div>
+      <figure><img src="../03_bosch/figures/path_risk_stability.png"
+        alt="Path family fail rate in the training window against the test window">
+      <figcaption>Below the diagonal is the yield ramp; the absent trend is the
+      instability.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Engineering &amp; discipline</div>
+  <h1>What I refused to do</h1>
+  <div class="cols">
+    <div>
+      <h2>Leakage red lines</h2>
+      <ul>
+        <li>No random splitting of timestamped data — all three datasets drift.</li>
+        <li>No oversampling outside the CV loop.</li>
+        <li>No statistic fit on data the model shouldn't see — imputers,
+            scalers and target encodings are all fit on the training window.</li>
+        <li>A wafer's stage A and stage B runs never straddle a split
+            (asserted in code, not assumed).</li>
+      </ul>
+      <h2>No accuracy, anywhere</h2>
+      <p>"All pass" scores 93% on SECOM and 99.4% on Bosch. Reported instead:
+      PR-AUC, MCC, expected cost under an asymmetric matrix, and decile capture
+      — because inspection capacity is the real constraint.</p>
+    </div>
+    <div>
+      <h2>No magic features</h2>
+      <p>Public Bosch solutions reach MCC ≈ 0.4+ largely through row-<code>Id</code>
+      ordering, which leaks the response. Excluded. My numbers are what the
+      process data supports.</p>
+      <h2>Scale handled honestly</h2>
+      <p>4.7 GB across ~2,100 sparse columns: read in 100k-row chunks and
+      collapsed to per-station aggregates before anything is held at once.
+      Missing values are <em>routing information</em> ("never visited this
+      station"), preserved as visit counts and left as NaN — never imputed.</p>
+      <h2>Shared, tested foundations</h2>
+      <p><code>common/</code> holds metrics, splits, SPC baselines and drift
+      monitoring, used by all three sub-projects. 20 unit tests, including one
+      that catches an int64 overflow in the MCC threshold search at scale.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Close · <span class="timing">1 min</span></div>
+  <h1>What I would say to a process engineer tomorrow</h1>
+  <div class="cols">
+    <div>
+      <h2>Actionable now</h2>
+      <ul>
+        <li><strong>Go look at station L3_S32.</strong> 4.51% fail rate, 7.8× the
+        floor average, on 24,543 units.</li>
+        <li><strong>Re-examine the routing policy</strong> that lets products
+        skip the L2 inspection stations — those routes fail at double the rate.</li>
+        <li><strong>Deploy CMP virtual metrology on the routine population</strong>
+        (MAE ≈ 2% of the value) and keep physical metrology for the tails.</li>
+        <li><strong>Do not ship a SECOM model without the monitor.</strong> The
+        drift trigger fires in every test segment; a rolling retrain matters
+        more than model choice.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>The transferable habit</h2>
+      <p>Every one of these projects has a place where the obvious reading of
+      the numbers was wrong: a 43% MCC gain that vanished at the oracle
+      threshold, a feature-selection win that a random control erased, an R²
+      inflated by bimodality, a tool-ageing hypothesis that reversed.</p>
+      <p>Catching those cost me one extra diagnostic each — an oracle
+      threshold, a random control, a within-cluster split, a stratified error
+      table. That is the habit I would bring to a yield team.</p>
+      <div class="note">Cross-domain note, kept short: the network analyses
+      come from fMRI functional connectivity — correlate channels, threshold,
+      rank by degree centrality. Same mathematics, different network. The
+      transferable part is knowing when a correlation structure is worth
+      treating as a graph, and being willing to conclude that it is not.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<nav>
+  <button id="prev">← prev</button>
+  <button id="next">next →</button>
+  <span id="count"></span>
+  <div id="bar"><div id="barfill"></div></div>
+  <span>↑↓ ← → · Home/End · P to print</span>
+</nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  const count = document.getElementById('count');
+  const fill = document.getElementById('barfill');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    count.textContent = `${i + 1} / ${slides.length}`;
+    fill.style.width = ((i + 1) / slides.length * 100) + '%';
+    slides[i].scrollTop = 0;
+    location.hash = i + 1;
+  }
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)) { show(i+1); e.preventDefault(); }
+    else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { show(i-1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'p' || e.key === 'P') print();
+  });
+  show(parseInt(location.hash.slice(1)) - 1 || 0);
+</script>
+</body>
+</html>
