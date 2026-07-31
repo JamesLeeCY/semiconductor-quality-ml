@@ -45,31 +45,45 @@ def expected_cost(y_true, y_pred, cost_fn: float, cost_fp: float,
     return float(total / len(y_true)) if per_sample else float(total)
 
 
-def cost_curve(y_true, y_score, cost_fn: float, cost_fp: float,
-               n_thresholds: int = 200) -> pd.DataFrame:
+def cost_curve(y_true, y_score, cost_fn: float, cost_fp: float) -> pd.DataFrame:
     """Sweep decision thresholds and compute expected per-sample cost.
 
     Returns a DataFrame with columns [threshold, cost, recall, fpr];
     the cost-minimising row is where the operating point should sit.
+
+    Computed by sorting once and taking cumulative sums rather than
+    re-scoring at every candidate threshold — the naive loop is O(n²) and
+    becomes unusable on the million-row datasets in this repo.
     """
-    thresholds = np.unique(np.concatenate([
-        np.linspace(0, 1, n_thresholds), np.asarray(y_score, dtype=float)
-    ]))
     y_true = np.asarray(y_true)
-    y_score = np.asarray(y_score)
-    pos, neg = (y_true == 1).sum(), (y_true == 0).sum()
-    rows = []
-    for t in thresholds:
-        pred = (y_score >= t).astype(int)
-        fn = ((pred == 0) & (y_true == 1)).sum()
-        fp = ((pred == 1) & (y_true == 0)).sum()
-        rows.append({
-            "threshold": t,
-            "cost": (fn * cost_fn + fp * cost_fp) / len(y_true),
-            "recall": (pos - fn) / pos if pos else np.nan,
-            "fpr": fp / neg if neg else np.nan,
-        })
-    return pd.DataFrame(rows)
+    y_score = np.asarray(y_score, dtype=float)
+    n = len(y_true)
+    pos, neg = int((y_true == 1).sum()), int((y_true == 0).sum())
+
+    order = np.argsort(-y_score, kind="stable")
+    s = y_score[order]
+    tp = np.cumsum(y_true[order] == 1)
+    k = np.arange(1, n + 1)
+    fp = k - tp
+    fn = pos - tp
+
+    # keep only the last index of each tied score: that is the real operating
+    # point for threshold >= s, since ties are all predicted together
+    keep = np.r_[np.diff(s) != 0, True]
+    thr, tp, fp, fn = s[keep], tp[keep], fp[keep], fn[keep]
+
+    # prepend the "predict nothing positive" point
+    thr = np.r_[np.nextafter(s[0], np.inf), thr]
+    tp = np.r_[0, tp]
+    fp = np.r_[0, fp]
+    fn = np.r_[pos, fn]
+
+    return pd.DataFrame({
+        "threshold": thr,
+        "cost": (fn * cost_fn + fp * cost_fp) / n,
+        "recall": tp / pos if pos else np.nan,
+        "fpr": fp / neg if neg else np.nan,
+    })
 
 
 def best_threshold(y_true, y_score, cost_fn: float, cost_fp: float) -> tuple[float, float]:
@@ -82,6 +96,32 @@ def best_threshold(y_true, y_score, cost_fn: float, cost_fp: float) -> tuple[flo
 def mcc(y_true, y_pred) -> float:
     """Matthews correlation coefficient (Bosch competition metric)."""
     return float(matthews_corrcoef(y_true, y_pred))
+
+
+def best_threshold_mcc(y_true, y_score) -> tuple[float, float]:
+    """(threshold, MCC) maximising MCC over every distinct score.
+
+    MCC needs a hard label, so a competition score is only defined once a
+    threshold is fixed. Select it on validation, never on test. Evaluated
+    from cumulative confusion-matrix counts so it scales to millions of rows.
+    """
+    y_true = np.asarray(y_true)
+    y_score = np.asarray(y_score, dtype=float)
+    pos, neg = int((y_true == 1).sum()), int((y_true == 0).sum())
+
+    order = np.argsort(-y_score, kind="stable")
+    s = y_score[order]
+    tp = np.cumsum(y_true[order] == 1)
+    fp = np.arange(1, len(s) + 1) - tp
+    keep = np.r_[np.diff(s) != 0, True]
+    thr, tp, fp = s[keep], tp[keep], fp[keep]
+    fn, tn = pos - tp, neg - fp
+
+    denom = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn), dtype=float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        mcc_vals = np.where(denom > 0, (tp * tn - fp * fn) / denom, 0.0)
+    i = int(np.argmax(mcc_vals))
+    return float(thr[i]), float(mcc_vals[i])
 
 
 def f2(y_true, y_pred) -> float:

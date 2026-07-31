@@ -33,6 +33,30 @@ def test_cost_curve_and_best_threshold():
     assert t < 0.5
 
 
+def test_cost_curve_matches_naive_loop():
+    """The fast cumulative implementation must agree with the obvious one."""
+    y, s = _toy_scores(n=300, pos_rate=0.1)
+    cost_fn, cost_fp = 100.0, 1.0
+    curve = metrics.cost_curve(y, s, cost_fn, cost_fp)
+    for _, row in curve.sample(30, random_state=0).iterrows():
+        pred = (s >= row["threshold"]).astype(int)
+        naive = ((pred == 0) & (y == 1)).sum() * cost_fn + \
+                ((pred == 1) & (y == 0)).sum() * cost_fp
+        assert np.isclose(row["cost"], naive / len(y))
+        assert np.isclose(row["recall"], ((pred == 1) & (y == 1)).sum() / y.sum())
+
+
+def test_best_threshold_mcc_matches_sklearn():
+    from sklearn.metrics import matthews_corrcoef
+    y, s = _toy_scores(n=1500, pos_rate=0.04)
+    t, v = metrics.best_threshold_mcc(y, s)
+    assert np.isclose(v, matthews_corrcoef(y, (s >= t).astype(int)))
+    # no distinct score should beat the reported optimum
+    best_seen = max(matthews_corrcoef(y, (s >= c).astype(int))
+                    for c in np.unique(s))
+    assert v >= best_seen - 1e-12
+
+
 def test_decile_capture_perfect_ranker():
     y = np.array([0] * 90 + [1] * 10)
     s = y.astype(float)  # perfect ranking

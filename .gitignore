@@ -10,3 +10,6 @@ __pycache__/
 03_bosch/data/
 *.zip
 *.7z
+
+# derived caches: reproducible from data via prepare.py, too large to track
+03_bosch/cache/
