@@ -94,6 +94,14 @@ python -m pytest tests/ -q
 Each sub-project downloads its own data (`*/download_data.py`) and is
 reproducible end to end; see its README. Bosch needs a Kaggle API token.
 
+## Data and licence
+
+The code is MIT licensed. **No dataset files are included here.** SECOM (UCI),
+PHM 2016 CMP (PHM Society) and Bosch Production Line Performance (Kaggle) are
+fetched by the download scripts and remain under their original providers'
+terms — including Kaggle's competition rules, which require accepting them
+before the Bosch data can be downloaded.
+
 *Method-transfer note: the network analyses (sensor correlation networks,
 station-graph centrality) transfer directly from fMRI functional-connectivity
 / degree-centrality work — same math, different domain.*
