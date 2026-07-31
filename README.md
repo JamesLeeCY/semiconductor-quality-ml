@@ -4,11 +4,27 @@ Three public manufacturing datasets, three data structures, three deliberately
 different strategies. The claim this portfolio makes: **method choice should
 follow data structure**, not fashion.
 
-| Layer | Dataset | Data structure | Strategy |
-|---|---|---|---|
-| L1 static | SECOM | one wafer = one static snapshot | imbalanced classification + drift monitoring |
-| L2 temporal | PHM 2016 CMP | one wafer = an in-process time trajectory | time-series virtual metrology (regression) |
-| L3 graph | Bosch | one product = a path across stations | process flow graph analysis + GNN |
+| Layer | Dataset | Data structure | Strategy | Headline result |
+|---|---|---|---|---|
+| L1 static | [SECOM](01_secom/) | one wafer = one static snapshot | imbalanced classification + drift monitoring | drift dominates: fail rate falls 23%→2% over 3 months, retraining trigger fires in every test segment |
+| L2 temporal | [PHM 2016 CMP](02_phm_cmp/) | one wafer = an in-process time trajectory | time-series virtual metrology (regression) | MSE 6.24 / MAE 1.82 on the **official competition test set** |
+| L3 graph | [Bosch](03_bosch/) | one product = a path across stations | process flow graph analysis | station L3_S32 fails at **7.8× the overall rate**; graph features help attribution, not prediction |
+
+## The finding that ties the three together
+
+All three ask the same question in the end — *does what I learned still hold
+next month?* — and they answer it differently, which is the actual thesis:
+
+- **SECOM**: no. Both the labels and the features move; monitoring beats model choice.
+- **Bosch**: no, and seductively so. A path's historical fail rate ranks first
+  by feature importance and still degrades out-of-time ranking (Spearman ρ =
+  0.09 between train and test windows).
+- **PHM CMP**: yes — because the degradation axis (consumable wear) is an
+  *input feature*, so the model learned it instead of decaying with it.
+  Error is lowest in the most-worn quartile.
+
+Drift is not automatic. It is what happens to the part of the process you
+did not measure.
 
 Shared engineering principles (enforced in every sub-project):
 
@@ -35,12 +51,26 @@ reports/         # rendered HTML/PDF reports
 slides/          # interview deck
 ```
 
+## Status
+
+| milestone | state |
+|---|---|
+| M0 shared modules + tests | done (20 tests) |
+| M1 SECOM | done |
+| M2 Bosch graph + attribution + ablation | done |
+| M3 PHM CMP hand-crafted feature track | done |
+| M4 sensor network / sequence models / GNN | not started |
+| M5 portfolio integration + slides | not started |
+
 ## Setup
 
 ```bash
 pip install -r requirements.txt
 python -m pytest tests/ -q
 ```
+
+Each sub-project downloads its own data (`*/download_data.py`) and is
+reproducible end to end; see its README. Bosch needs a Kaggle API token.
 
 *Method-transfer note: the network analyses (sensor correlation networks,
 station-graph centrality) transfer directly from fMRI functional-connectivity
