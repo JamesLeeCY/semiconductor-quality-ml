@@ -13,3 +13,4 @@ __pycache__/
 
 # derived caches: reproducible from data via prepare.py, too large to track
 03_bosch/cache/
+02_phm_cmp/cache/
