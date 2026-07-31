@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semiconductor Quality ML — Chun-Yi Lee</title>
+<meta name="description" content="Anomaly detection and yield prediction across three public manufacturing datasets: a static snapshot, in-process time series, and a production routing graph.">
+<style>
+  :root { --bg:#fff; --fg:#1b1f24; --muted:#5b6570; --line:#e2e6ea;
+          --accent:#b3261e; --accent2:#1f5c8b; --ok:#1e7d54; --card:#fafbfc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171a; --fg:#e8eaed; --muted:#9aa4ae; --line:#2c3238;
+            --accent:#ff6b5e; --accent2:#6db3e8; --ok:#4fc98a; --card:#1a1e22; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); line-height:1.62;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:3.5rem 1.4rem 6rem; }
+  .kicker { color:var(--muted); font-size:.78rem; letter-spacing:.11em;
+    text-transform:uppercase; margin-bottom:.7rem; }
+  h1 { font-size:clamp(1.8rem,4.5vw,2.7rem); line-height:1.15; margin:0 0 .35em; }
+  .lead { font-size:clamp(1rem,1.9vw,1.2rem); color:var(--fg); max-width:44em;
+    margin:0 0 2rem; }
+  h2 { font-size:1.25rem; margin:2.6rem 0 .7rem; }
+  p, li, td, th { font-size:.95rem; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0 1.6rem;
+    display:block; overflow-x:auto; }
+  th, td { border-bottom:1px solid var(--line); padding:.5em .75em;
+    text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-size:.75rem; text-transform:uppercase;
+    letter-spacing:.05em; white-space:nowrap; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1rem; margin:1.6rem 0 0; }
+  a.card { display:block; padding:1.2rem 1.3rem; border:1px solid var(--line);
+    border-radius:10px; background:var(--card); text-decoration:none;
+    color:var(--fg); transition:border-color .15s, transform .15s; }
+  a.card:hover { border-color:var(--accent2); transform:translateY(-2px); }
+  a.card .t { font-weight:700; font-size:1.02rem; margin-bottom:.25rem;
+    color:var(--accent2); }
+  a.card .d { font-size:.85rem; color:var(--muted); line-height:1.5; }
+  .thesis { border-left:3px solid var(--accent); padding:.9rem 1.2rem;
+    background:var(--card); border-radius:0 7px 7px 0; margin:1.6rem 0; }
+  .thesis em { font-style:normal; font-weight:650; }
+  figure { margin:1.8rem 0 0; }
+  figure img { width:100%; border:1px solid var(--line); border-radius:8px;
+    background:#fff; display:block; }
+  figcaption { color:var(--muted); font-size:.82rem; margin-top:.5rem; }
+  a { color:var(--accent2); }
+  footer { margin-top:3.5rem; padding-top:1.4rem; border-top:1px solid var(--line);
+    color:var(--muted); font-size:.85rem; }
+  code { background:rgba(127,127,127,.14); padding:.1em .35em; border-radius:3px;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.88em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Chun-Yi Lee (李俊毅) · portfolio</div>
+  <h1>Pick the method the data structure calls for</h1>
+  <p class="lead">Three public manufacturing datasets, three different data
+  structures, three deliberately different strategies — not one technique
+  applied three times.</p>
+
+  <div class="cards">
+    <a class="card" href="slides/interview_deck.html">
+      <div class="t">▶ 10-minute deck</div>
+      <div class="d">12 slides. Arrow keys to navigate, <code>P</code> to print.</div>
+    </a>
+    <a class="card" href="reports/index.html">
+      <div class="t">📄 Full report</div>
+      <div class="d">All five write-ups, figures and tables in one page.</div>
+    </a>
+    <a class="card" href="https://github.com/JamesLeeCY/semiconductor-quality-ml">
+      <div class="t">⌘ Source on GitHub</div>
+      <div class="d">Every number here is reproducible from these scripts.</div>
+    </a>
+  </div>
+
+  <h2>Three layers</h2>
+  <table>
+    <tr><th>Layer</th><th>Dataset</th><th>Structure</th><th>Headline result</th></tr>
+    <tr><td><strong>L1</strong></td><td>SECOM</td>
+        <td>one wafer = a static snapshot</td>
+        <td>Drift dominates: fail rate falls 23% → 1–5% over three months; the
+            retraining trigger fires in every test segment</td></tr>
+    <tr><td><strong>L2</strong></td><td>PHM 2016 CMP</td>
+        <td>one wafer = an in-process trajectory</td>
+        <td>MSE 6.24 / MAE 1.82 on the <strong>official competition test
+            set</strong>; hand-crafted features beat learned ones 2.3×</td></tr>
+    <tr><td><strong>L3</strong></td><td>Bosch</td>
+        <td>one product = a path across 52 stations</td>
+        <td>Station L3_S32 fails at <strong>7.8× the overall rate</strong>;
+            the graph helps attribution, not prediction</td></tr>
+  </table>
+
+  <div class="thesis">
+    <em>What came out of it:</em> drift is not automatic. It is what happens to
+    the part of the process you did not measure. Two of the three projects fail
+    out-of-time; the third does not, because its degradation axis (consumable
+    wear) is an input feature the model already learned.
+  </div>
+
+  <h2>Five times the obvious reading was wrong</h2>
+  <p>Each sub-project has a place where the numbers said one thing and a single
+  extra diagnostic said another. Those diagnostics are the actual work.</p>
+  <table>
+    <tr><th>What looked true</th><th>The check</th><th>What was true</th></tr>
+    <tr><td>Graph features lift Bosch MCC 43%</td>
+        <td>MCC at the <strong>oracle threshold</strong></td>
+        <td>Plain tabular ranks best; the gain was threshold luck. A GNN, added
+            independently, agrees</td></tr>
+    <tr><td>Network-hub feature selection beats mutual information</td>
+        <td><strong>Random subsets</strong> of the same size</td>
+        <td>Neither beats random at any <em>k</em>; nothing beats keeping all
+            444 features</td></tr>
+    <tr><td>CMP virtual metrology reaches R² 0.993</td>
+        <td>Fit <strong>within the main MRR cluster</strong></td>
+        <td>R² 0.897 — the bimodal label distribution was inflating it</td></tr>
+    <tr><td>Model error grows as CMP tooling wears</td>
+        <td>Error <strong>stratified by wear quartile</strong></td>
+        <td>It does not; the most-worn quartile is the most accurate</td></tr>
+    <tr><td>The 1D-CNN is the best CMP model (best validation MSE of all)</td>
+        <td><strong>Held-out test</strong> + seed spread</td>
+        <td>Worst test MSE of any non-baseline model; 49% swing across
+            seeds</td></tr>
+  </table>
+
+  <figure>
+    <img src="03_bosch/figures/process_flow_graph.png"
+         alt="Bosch production flow graph reconstructed from column names and timestamps, with a ranked station fail-rate panel">
+    <figcaption>The Bosch production flow graph, reconstructed from column
+    names and date ordering alone: 52 stations, 243 transitions, 7,927
+    production paths across 1.18M products. Nothing in the data says the
+    stations are connected.</figcaption>
+  </figure>
+
+  <footer>
+    Code MIT licensed. No dataset files are included — SECOM (UCI), PHM 2016 CMP
+    (PHM Society) and Bosch Production Line Performance (Kaggle) are fetched by
+    the download scripts and remain under their original providers' terms.
+  </footer>
+</main>
+</body>
+</html>
