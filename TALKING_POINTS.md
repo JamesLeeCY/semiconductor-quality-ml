@@ -110,6 +110,7 @@ network, not a process flow graph. The process-flow story is Bosch's.
 | Data | 1,981 runs, 672,744 trajectory rows, 19 process signals, real physical names |
 | Task | Predict AVG_REMOVAL_RATE per (wafer, stage) — regression, official metric MSE |
 | Result | XGBoost **MSE 6.24 / MAE 1.82 / R² 0.993** on the official 424-run test set (within main cluster: R² 0.897) |
+| Two tracks | hand-crafted features 6.24 vs BiGRU 14.45 vs 1D-CNN 28.59, same split and metric |
 
 **Talking point — I recovered a dataset everyone treats as lost.**
 `phmsociety.org` now 404s its own download links, and the official test labels
@@ -117,6 +118,20 @@ ship as `?`. I pulled the trajectories from the Internet Archive and found the
 withheld test labels published separately on Kaggle — 424 `(WAFER_ID, STAGE)`
 keys matching the official test key set exactly. So the evaluation runs on the
 real competition test set instead of a holdout I invented.
+
+**Talking point — hand-crafted features beat learned ones, by 2.3×.** Under
+one split and one metric: XGBoost on ~200 time/frequency descriptors scores
+MSE 6.24; a bidirectional GRU on the raw trajectories scores 14.45; a 1D-CNN
+scores 28.59. At ~1,600 training runs, compressing a trajectory into
+physically-motivated descriptors beats asking a network to rediscover them.
+
+**And the sharper version of that point:** the 1D-CNN has the **best
+validation MSE of any model in the comparison (18.01) and the worst test MSE
+of any non-baseline model (28.59)** — the ranking inverts. Its spread across
+three seeds is 26.7–39.8, a 49% swing, against the GRU's 14.9–15.8. Had I
+selected on validation and reported a single seed, I would have shipped the
+worst model and called it the best. That is why both architectures are run
+with three seeds and reported with their spread.
 
 **Talking point — the tool-ageing hypothesis failed, and that is the finding.**
 I expected error to grow as the polishing pad and dresser wear. Stratified by
@@ -167,7 +182,9 @@ through them. My numbers are what the process data actually supports.
    decision and it costs signal.
 3. **PHM**: the hand-crafted features assume a normalised progress axis; for
    runs with unusual step structure, a phase-segmentation step before
-   featurising would likely help more than a bigger model.
+   featurising would likely help more than a bigger model — and the sequence
+   models' failure suggests the same, since a network given the raw axis had
+   to learn that alignment itself from 1,600 examples.
 
 ## Q: Where does the fMRI background actually come in?
 

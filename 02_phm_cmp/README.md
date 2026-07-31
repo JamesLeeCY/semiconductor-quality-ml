@@ -115,6 +115,7 @@ python 02_phm_cmp/download_data.py     # falls back to Internet Archive
 python 02_phm_cmp/prepare.py
 python 02_phm_cmp/plot_trajectories.py
 python 02_phm_cmp/run_model.py
+python 02_phm_cmp/sequence_models.py   # ~40 min on CPU
 ```
 
 `download_data.py` retrieves the trajectories, but the recovered test labels
@@ -132,9 +133,40 @@ must be placed at `02_phm_cmp/data/CMP-test-removalrate_recovered.csv`
 - **R² reported twice.** Once across the full bimodal range, once within the
   main cluster, because the first number flatters the model.
 
-## Next (M4)
+## Hand-crafted features vs learned representations (M4)
 
-Track 2 of the comparison: a 1D-CNN / LSTM over raw trajectories under this
-same split and metric. The question is not whether a sequence model runs, but
-whether learned representations beat hand-crafted time/frequency features at
-n ≈ 2,000 runs — where the prior strongly favours the hand-crafted track.
+Track 2 ([sequence_models.py](sequence_models.py)) puts a 1D-CNN and a
+bidirectional GRU on the raw trajectories, resampled onto a common 0–1
+progress axis. Everything else is held identical to track 1 — same
+group-aware split, same official test set, same metric, same static inputs
+(tool wear, stage, chamber, run length). Only the trajectory encoding
+differs. Each architecture is run with 3 seeds and ensembled, because at this
+sample size a single run is a coin flip.
+
+| model | track | val MSE | **test MSE** | test MAE | test R² |
+|---|---|---|---|---|---|
+| **XGBoost** | hand-crafted | 31.98 | **6.24** | 1.82 | 0.993 |
+| RandomForest | hand-crafted | 29.57 | 7.64 | 1.94 | 0.991 |
+| BiGRU (3 seeds) | learned | 27.63 | 14.45 | 2.80 | 0.983 |
+| Ridge | hand-crafted | 44.47 | 25.17 | 3.67 | 0.970 |
+| 1D-CNN (3 seeds) | learned | **18.01** | 28.59 | 3.23 | 0.966 |
+
+![hand-crafted vs learned](figures/track_comparison.png)
+
+**Hand-crafted features win by 2.3×** (6.24 vs 14.45). At n ≈ 1,600 training
+runs, compressing a trajectory into ~200 physically-motivated descriptors and
+letting a tree model sort them out beats asking a network to discover the
+same structure from scratch.
+
+The sharper lesson is in the validation column. **The 1D-CNN has the best
+validation MSE of any model here (18.01) and the worst test MSE of any
+non-baseline model (28.59).** Its ranking is exactly inverted between the two.
+Its seed spread is 26.7–39.8 — a 49% swing — while the GRU's is 14.9–15.8.
+That is what overfitting to a 398-run validation set looks like: had I
+selected on validation and reported a single seed, I would have shipped the
+worst model and called it the best.
+
+So the answer to "which would you choose?" is not a preference, it is a
+sample-size argument: **below a few thousand runs, hand-crafted time and
+frequency features plus a tree are the safer bet, and the deep model's
+apparent validation win is exactly the signal you should distrust.**

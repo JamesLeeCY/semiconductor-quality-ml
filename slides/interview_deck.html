@@ -253,6 +253,46 @@
 </section>
 
 <section class="slide">
+  <div class="kicker">L2 · PHM CMP · hand-crafted vs learned</div>
+  <h1>The deep model that won on validation and lost on test</h1>
+  <div class="cols">
+    <div>
+      <p>Same split, same official test set, same metric, same static inputs.
+      Only the trajectory encoding differs: ~200 hand-crafted time and
+      frequency descriptors, versus a network reading the raw signals.</p>
+      <table>
+        <tr><th>model</th><th>track</th><th class="num">val MSE</th>
+            <th class="num">test MSE</th></tr>
+        <tr><td>XGBoost</td><td>hand-crafted</td><td class="num">31.98</td>
+            <td class="num win">6.24</td></tr>
+        <tr><td>RandomForest</td><td>hand-crafted</td><td class="num">29.57</td>
+            <td class="num">7.64</td></tr>
+        <tr><td>BiGRU ×3 seeds</td><td>learned</td><td class="num">27.63</td>
+            <td class="num">14.45</td></tr>
+        <tr><td>Ridge</td><td>hand-crafted</td><td class="num">44.47</td>
+            <td class="num">25.17</td></tr>
+        <tr><td>1D-CNN ×3 seeds</td><td>learned</td>
+            <td class="num bad">18.01</td><td class="num bad">28.59</td></tr>
+      </table>
+      <p><strong>Hand-crafted wins by 2.3×.</strong> At ~1,600 training runs,
+      compressing a trajectory into physically-motivated descriptors beats
+      asking a network to rediscover them.</p>
+      <div class="note">Look at the 1D-CNN row. <strong>Best validation MSE of
+      any model, worst test MSE of any non-baseline model</strong> — the
+      ranking inverts. Its seed spread is 26.7–39.8, a 49% swing, against the
+      GRU's 14.9–15.8. Select on validation, report one seed, and you ship the
+      worst model believing it is the best.</div>
+    </div>
+    <div>
+      <figure><img src="../02_phm_cmp/figures/track_comparison.png"
+        alt="Test MSE by model and track, and BiGRU predictions against actual MRR">
+      <figcaption>The answer is not a preference between methods. It is a
+      sample-size argument.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
   <div class="kicker">L3 · Bosch · <span class="timing">3 min</span></div>
   <h1>From predicting failures to locating them</h1>
   <p class="lead">Nothing in the data says the stations are connected. Column
@@ -436,6 +476,7 @@
         <tr><td>hub selection beats mutual info</td><td>random control</td></tr>
         <tr><td>virtual metrology R² 0.993</td><td>within-cluster fit</td></tr>
         <tr><td>error grows with tool wear</td><td>stratified error table</td></tr>
+        <tr><td>the 1D-CNN is the best model</td><td>held-out test + seed spread</td></tr>
       </table>
       <p>Each cost one extra diagnostic. None of them needed a bigger model.
       That is the habit I would bring to a yield team.</p>

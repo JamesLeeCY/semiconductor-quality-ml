@@ -37,6 +37,7 @@ extra diagnostic said another. Those diagnostics are the actual work.
 | Network-hub feature selection beats mutual information on SECOM | **Random subsets** of the same size | Neither beats random at any *k*; nothing beats keeping all 444 features |
 | CMP virtual metrology reaches R² 0.993 | Fit **within the main MRR cluster** | R² 0.897 — the bimodal label distribution was inflating it |
 | Model error grows as CMP tooling wears | Error **stratified by wear quartile** | It does not; the most-worn quartile is the most accurate |
+| The 1D-CNN is the best CMP model (best validation MSE of all) | **Held-out test** + seed spread | Worst test MSE of any non-baseline model; 49% swing across seeds |
 
 ## Reading order
 
@@ -80,8 +81,7 @@ slides/          # interview deck
 | M1 SECOM | done |
 | M2 Bosch graph + attribution + ablation | done |
 | M3 PHM CMP hand-crafted feature track | done |
-| M4 sensor network · Bosch GNN · SPC baselines | done |
-| M4 PHM sequence models | running |
+| M4 sensor network · sequence models · GNN · SPC | done |
 | M5 talking points · deck · HTML report | done |
 
 ## Setup
