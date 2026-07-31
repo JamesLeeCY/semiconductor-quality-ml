@@ -131,6 +131,10 @@ The diagnosis is in [diagnose_encoding.py](diagnose_encoding.py):
   path family seen in training.
 - The whole factory drifts: overall fail rate falls **0.66% → 0.40%** between
   the two windows — the same yield-ramp pattern SECOM shows.
+- And it is not only the labels. Running the same PSI monitor SECOM uses
+  (`common/drift.py`) over the 50 station-level means: median PSI 0.183, with
+  **20 of 50 in the action band** (L3_S44, L3_S43, L0_S4 worst). The
+  retraining trigger fires here too (`outputs/feature_drift_psi.csv`).
 
 So a path's historical fail rate is a *level* the model memorises, not a
 *property* of the route. Target-encoding it looks brilliant in cross-validated

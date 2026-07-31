@@ -992,6 +992,10 @@ part 5×. Thresholds have to be chosen at the prevalence they will face.</p>
   path family seen in training.</li>
 <li>The whole factory drifts: overall fail rate falls <strong>0.66% → 0.40%</strong> between
   the two windows — the same yield-ramp pattern SECOM shows.</li>
+<li>And it is not only the labels. Running the same PSI monitor SECOM uses
+  (<code>common/drift.py</code>) over the 50 station-level means: median PSI 0.183, with
+  <strong>20 of 50 in the action band</strong> (L3_S44, L3_S43, L0_S4 worst). The
+  retraining trigger fires here too (<code>outputs/feature_drift_psi.csv</code>).</li>
 </ul>
 <p>So a path's historical fail rate is a <em>level</em> the model memorises, not a
 <em>property</em> of the route. Target-encoding it looks brilliant in cross-validated

@@ -13,6 +13,7 @@ Run: python 03_bosch/diagnose_encoding.py   (needs prepare.py + build_graph.py)
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -24,6 +25,10 @@ import pandas as pd
 from scipy import stats
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent))
+
+from common import drift  # noqa: E402
+
 CACHE = HERE / "cache"
 FIGS = HERE / "figures"
 OUT = HERE / "outputs"
@@ -98,6 +103,19 @@ def main():
     fig.tight_layout()
     fig.savefig(FIGS / "path_risk_stability.png", dpi=150)
     plt.close(fig)
+
+    # --- feature-level drift, using the same PSI machinery as SECOM
+    num = pd.read_parquet(CACHE / "station_numeric.parquet")
+    feat_cols = [c for c in num.columns if c.endswith("__mean")]
+    psi_df = drift.psi_report(num.iloc[train_idx][feat_cols],
+                              num.iloc[test_idx][feat_cols])
+    trig = drift.drift_trigger(psi_df)
+    print(f"\nfeature drift (PSI, {len(feat_cols)} station means): "
+          f"median {psi_df['psi'].median():.4f}, "
+          f"{trig['n_action']}/{trig['n_features']} in the action band "
+          f"({trig['frac_action']:.1%}) -> retrain trigger: {trig['retrain']}")
+    print("  most drifted:", ", ".join(psi_df.head(5)["feature"]))
+    psi_df.to_csv(OUT / "feature_drift_psi.csv", index=False)
 
     big.reset_index().to_csv(OUT / "path_risk_stability.csv", index=False)
     pd.DataFrame([{
