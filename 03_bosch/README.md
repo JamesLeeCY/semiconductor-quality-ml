@@ -1,0 +1,125 @@
+# Bosch — From Predicting Failures to Locating Them (L3: process graph)
+
+> ⚠️ **Honest framing:** Bosch is automotive, not semiconductor. It is used
+> here because it is the public dataset whose schema encodes a complete
+> production-line structure, which is what makes graph methods demonstrable
+> at all. A wafer fab's process flow has the same shape — stations, routes,
+> per-station metrology — so the method transfers even though the parts
+> don't. Public semiconductor data is almost always anonymized (see SECOM),
+> which is precisely why the graph story has to be told here.
+
+## Business problem
+
+1.18M products cross up to 23 of 52 stations on 4 production lines. **0.58%**
+fail final quality control. Catching them matters, but knowing *where* they
+were damaged matters more: a prediction tells you to scrap one part, an
+attribution tells you which station to go fix. The cost asymmetry (an escaped
+defect reaching a customer vs. pulling a good part for inspection) is taken
+as 50:1.
+
+## The graph is reconstructed, not given
+
+Nothing in the data says "these stations are connected". The structure comes
+from two places:
+
+- **Column names** — `L3_S36_F3939` = line 3, station 36, feature 3939. Parsed
+  in [structure.py](structure.py) (unit-tested in
+  [tests/test_bosch_structure.py](../tests/test_bosch_structure.py)).
+- **Date columns** — the timestamp at each station gives the *order* a product
+  visited them, and therefore the edges.
+
+That yields **52 stations, 243 distinct transitions, and 7,927 distinct
+production paths**, with a median of 13 stations visited per product.
+
+![process flow graph](figures/process_flow_graph.png)
+
+## Result 1 — attribution works, and it points at one station
+
+**L3_S32 fails at 4.51%, 7.8× the 0.58% overall rate**, across 24,543
+products. No other station exceeds 1.5×. That is a concrete, checkable,
+send-an-engineer-tomorrow finding, and it comes from the graph, not the model
+(`outputs/station_attribution.csv`).
+
+Path-level attribution agrees: products routed `L1_S24 → L3_S29` (skipping
+the L2 inspection stations entirely) fail at 1.28%, roughly double the 0.67%
+of the otherwise-identical route that passes through L2_S26
+(`outputs/paths_highest_fail_rate.csv`).
+
+## Result 2 — the graph features do *not* improve prediction, and that is the interesting part
+
+Ablation under one temporal split (fit 650,740 / val 177,475 / test 354,950,
+split on each product's first timestamp; 582 products with no timestamp at
+all are dropped rather than silently sorted into test):
+
+| model | MCC @val thr | MCC @oracle thr | PR-AUC | capture@20% | capture@5% | recall@1%FPR |
+|---|---|---|---|---|---|---|
+| A: station aggregates + routing | 0.069 | **0.112** | **0.024** | **0.287** | **0.165** | **0.129** |
+| B: + path & graph features | **0.099** | 0.102 | 0.018 | 0.272 | 0.144 | 0.107 |
+
+Read only the first column and the graph features look like a 43% MCC win.
+They are not. MCC depends on a threshold, and at the **oracle** threshold —
+the best either model could possibly achieve on test — model A is *ahead*
+(0.112 vs 0.102). Model B's apparent gain was its validation threshold
+happening to land closer to its test optimum. Every threshold-free metric
+(PR-AUC, capture, recall@1%FPR) says model A ranks better.
+
+That gap between MCC@val (0.069) and MCC@oracle (0.112) for model A is worth
+its own note: even the *threshold* does not transfer across time here,
+because prevalence moves (0.75% → 0.33% → 0.40% across the three windows).
+
+XGBoost *loves* the graph block — `path_risk` ranks **first** by gain, ahead
+of every station measurement (`figures/attribution_importance.png`). Yet it
+makes the model worse. Importance measures what a model leaned on, not
+whether leaning helped.
+
+The diagnosis is in [diagnose_encoding.py](diagnose_encoding.py):
+
+![path risk stability](figures/path_risk_stability.png)
+
+- Of 108 path families with ≥200 products in both windows, the correlation
+  between a family's training fail rate and its test fail rate is
+  **Pearson r = 0.23, Spearman ρ = 0.09 (p = 0.36 — not significant)**.
+- This is not a cold-start problem: **99.2%** of test products belong to a
+  path family seen in training.
+- The whole factory drifts: overall fail rate falls **0.66% → 0.40%** between
+  the two windows — the same yield-ramp pattern SECOM shows.
+
+So a path's historical fail rate is a *level* the model memorises, not a
+*property* of the route. Target-encoding it looks brilliant in cross-validated
+importance and quietly degrades out-of-time ranking. The graph earns its keep
+as an **attribution instrument**, not as a feature generator — which is the
+honest answer to "what does the graph give you that a tabular model doesn't?"
+
+## Deliberately not done: the "magic features"
+
+Public Bosch solutions reach MCC ≈ 0.4+ largely via leakage artefacts — row
+`Id` ordering correlates with the response because the file was sorted with
+label-adjacent information. Those features are excluded here. The numbers
+below are what the process data actually supports; the point of this
+sub-project is method, not leaderboard position.
+
+## Reproducing
+
+```bash
+python 03_bosch/download_data.py    # needs ~/.kaggle/kaggle.json + accepted rules
+python 03_bosch/prepare.py          # chunked reduction, ~6 min, writes cache/
+python 03_bosch/build_graph.py      # graph, attribution tables, flagship figure
+python 03_bosch/run_model.py        # A/B ablation
+python 03_bosch/diagnose_encoding.py
+```
+
+`train_numeric.csv` and `train_date.csv` total 4.7 GB, so `prepare.py` reads
+them in 100k-row chunks and collapses ~2,100 columns to per-station
+aggregates before anything is held in memory at once.
+
+## Traps avoided
+
+- **Missing ≠ missing measurement.** A null usually means "this product never
+  visited this station", which is routing information, not a gap to impute.
+  It is preserved as `{station}__n` (readings taken) and left as NaN for
+  XGBoost to split on natively — never imputed.
+- **No random splitting.** Split on the product's first timestamp.
+- **No label leakage into encodings.** Station- and path-risk encodings are
+  computed on the fit window only, smoothed toward the prior.
+- **No accuracy, ever.** At 0.58% positives, predicting "all pass" scores
+  99.4%. Reported: MCC (competition metric), PR-AUC, and decile capture.

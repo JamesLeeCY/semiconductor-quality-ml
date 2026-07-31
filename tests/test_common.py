@@ -57,6 +57,21 @@ def test_best_threshold_mcc_matches_sklearn():
     assert v >= best_seen - 1e-12
 
 
+def test_best_threshold_mcc_no_int64_overflow_at_scale():
+    """The confusion-matrix product overflows int64 past ~50k predicted
+    positives; every threshold must still yield a finite MCC."""
+    from sklearn.metrics import matthews_corrcoef
+    n = 400_000
+    y = (rng.random(n) < 0.004).astype(int)
+    s = np.clip(0.25 * y + 0.2 * rng.random(n), 0, 1)
+    t, v = metrics.best_threshold_mcc(y, s)
+    assert np.isfinite(v) and v > 0
+    assert np.isclose(v, matthews_corrcoef(y, (s >= t).astype(int)))
+    # a low threshold predicts ~all positive: must score finite, not NaN->0
+    lo = float(np.quantile(s, 0.05))
+    assert np.isfinite(matthews_corrcoef(y, (s >= lo).astype(int)))
+
+
 def test_decile_capture_perfect_ranker():
     y = np.array([0] * 90 + [1] * 10)
     s = y.astype(float)  # perfect ranking

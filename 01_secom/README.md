@@ -49,11 +49,16 @@ Test-period fail prevalence is 5.5%, so a random ranker scores PR-AUC ≈ 0.055.
 ## The honest headline: drift dominates
 
 The models' edge over random is modest — **and the drift analysis says
-exactly why**. In every one of three test segments, 55–66% of sensors
-exceed PSI 0.25 ("action" band) versus the training window; the retraining
-trigger fires immediately (`outputs/drift_segments.csv`). A model trained
-on July–September is being asked to score an October process that has
-visibly moved.
+exactly why**. Two independent drifts are visible over the 3-month span:
+
+- **Label drift (the yield ramp).** Weekly fail rate falls from ~23% in late
+  July to ~1–5% by mid-October (right panel of the EDA figure). This is a
+  process being brought under control — exactly the ramp a new product line
+  goes through. Train fail rate is 8.7%, test is 5.5%: the model is
+  calibrated to a factory that no longer exists by the time it is scored.
+- **Feature drift.** In all three test segments, 55–66% of sensors exceed
+  PSI 0.25 (the "action" band) against the training window, and the
+  retraining trigger fires in every one (`outputs/drift_segments.csv`).
 
 That is the production-ML lesson this sub-project is built around:
 

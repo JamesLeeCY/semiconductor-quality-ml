@@ -117,9 +117,13 @@ def best_threshold_mcc(y_true, y_score) -> tuple[float, float]:
     thr, tp, fp = s[keep], tp[keep], fp[keep]
     fn, tn = pos - tp, neg - fp
 
-    denom = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn), dtype=float)
+    # promote to float before multiplying: the four-way product overflows int64
+    # above ~50k predicted positives, which silently turned the denominator
+    # negative and zeroed out those thresholds.
+    tp_f, fp_f, fn_f, tn_f = (a.astype(np.float64) for a in (tp, fp, fn, tn))
+    denom = np.sqrt((tp_f + fp_f) * (tp_f + fn_f) * (tn_f + fp_f) * (tn_f + fn_f))
     with np.errstate(invalid="ignore", divide="ignore"):
-        mcc_vals = np.where(denom > 0, (tp * tn - fp * fn) / denom, 0.0)
+        mcc_vals = np.where(denom > 0, (tp_f * tn_f - fp_f * fn_f) / denom, 0.0)
     i = int(np.argmax(mcc_vals))
     return float(thr[i]), float(mcc_vals[i])
 

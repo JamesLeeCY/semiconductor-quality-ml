@@ -204,7 +204,8 @@ def drift_analysis(train: pd.DataFrame, test: pd.DataFrame,
         ax.hist(rep["psi"].clip(upper=1.0), bins=40, alpha=0.5, label=label)
     ax.axvline(drift.PSI_WARN, color="orange", ls="--", label="PSI 0.10 (warn)")
     ax.axvline(drift.PSI_ACT, color="crimson", ls="--", label="PSI 0.25 (action)")
-    ax.set(xlabel="PSI vs training window", ylabel="# sensors",
+    ax.set(xlabel="PSI vs training window (clipped at 1.0 — the rightmost bar is "
+                  "'far beyond any action threshold')", ylabel="# sensors",
            title="Feature drift by test segment (PSI)")
     ax.legend()
     fig.tight_layout()

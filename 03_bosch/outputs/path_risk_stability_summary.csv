@@ -1,0 +1,2 @@
+n_families_train,n_families_test,n_families_both,n_families_compared,test_coverage_by_seen_paths,pearson_r,pearson_p,spearman_rho,spearman_p,fail_rate_train,fail_rate_test
+6434,4266,2774,108,0.9921960839554866,0.2332648166316891,0.015116854245062305,0.08886687118136646,0.3604035203956155,0.006611809735394795,0.003947034793632906

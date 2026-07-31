@@ -1,0 +1,8 @@
+{
+  "n_products": 1183747,
+  "fail_rate": 0.00581120796927046,
+  "n_stations": 52,
+  "n_transitions": 243,
+  "n_paths": 7927,
+  "median_stations_visited": 13.0
+}
