@@ -8,7 +8,7 @@ follow data structure**, not fashion.
 |---|---|---|---|---|
 | L1 static | [SECOM](01_secom/) | one wafer = one static snapshot | imbalanced classification + drift monitoring | drift dominates: fail rate falls 23%→2% over 3 months, retraining trigger fires in every test segment |
 | L2 temporal | [PHM 2016 CMP](02_phm_cmp/) | one wafer = an in-process time trajectory | time-series virtual metrology (regression) | MSE 6.24 / MAE 1.82 on the **official competition test set** |
-| L3 graph | [Bosch](03_bosch/) | one product = a path across stations | process flow graph analysis | station L3_S32 fails at **7.8× the overall rate**; graph features help attribution, not prediction |
+| L3 graph | [Bosch](03_bosch/) | one product = a path across stations | process flow graph analysis + GNN | station L3_S32 fails at **7.8× the overall rate**; graph helps attribution, not prediction |
 
 ## The finding that ties the three together
 
@@ -25,6 +25,27 @@ next month?* — and they answer it differently, which is the actual thesis:
 
 Drift is not automatic. It is what happens to the part of the process you
 did not measure.
+
+## The second thread: four times the obvious reading was wrong
+
+Each sub-project has a place where the numbers said one thing and a single
+extra diagnostic said another. Those diagnostics are the actual work.
+
+| what looked true | the check | what was true |
+|---|---|---|
+| Graph features lift Bosch MCC 43% | MCC at the **oracle** threshold | Plain tabular ranks best; the gain was threshold luck. A GNN, added independently, agrees |
+| Network-hub feature selection beats mutual information on SECOM | **Random subsets** of the same size | Neither beats random at any *k*; nothing beats keeping all 444 features |
+| CMP virtual metrology reaches R² 0.993 | Fit **within the main MRR cluster** | R² 0.897 — the bimodal label distribution was inflating it |
+| Model error grows as CMP tooling wears | Error **stratified by wear quartile** | It does not; the most-worn quartile is the most accurate |
+
+## Reading order
+
+1. [TALKING_POINTS.md](TALKING_POINTS.md) — the interview index, every claim
+   traced to a script.
+2. [slides/interview_deck.html](slides/interview_deck.html) — 10-minute deck;
+   open in a browser, arrow keys to navigate, `P` to print.
+3. [reports/index.html](reports/index.html) — all four write-ups in one
+   browsable page (`python build_report.py` regenerates it).
 
 Shared engineering principles (enforced in every sub-project):
 
@@ -59,8 +80,9 @@ slides/          # interview deck
 | M1 SECOM | done |
 | M2 Bosch graph + attribution + ablation | done |
 | M3 PHM CMP hand-crafted feature track | done |
-| M4 sensor network / sequence models / GNN | not started |
-| M5 portfolio integration + slides | not started |
+| M4 sensor network · Bosch GNN · SPC baselines | done |
+| M4 PHM sequence models | running |
+| M5 talking points · deck · HTML report | done |
 
 ## Setup
 

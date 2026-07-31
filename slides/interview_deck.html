@@ -278,6 +278,54 @@
 </section>
 
 <section class="slide">
+  <div class="kicker">L3 · Bosch · the SPC bar</div>
+  <h1>Why the control chart cannot work on a 7,927-route plant</h1>
+  <div class="cols">
+    <div>
+      <p>Before claiming ML is needed, run the chart a process engineer
+      reaches for. Hotelling T² compares a unit's measurement vector against
+      an in-control mean and covariance — which presumes <strong>every unit is
+      measured the same way</strong>.</p>
+      <p>With 7,927 distinct routes, most measurement slots are empty for most
+      products. Those blanks are stations never visited, not readings that
+      went missing. Imputing them invents in-control behaviour that never
+      happened.</p>
+      <table>
+        <tr><th>baseline</th><th class="num">recall @UCL</th>
+            <th class="num">false alarms</th><th class="num">PR-AUC</th>
+            <th class="num">vs random</th></tr>
+        <tr><td>T², all products, imputed</td><td class="num">46.1%</td>
+            <td class="num bad">35.9%</td><td class="num">0.0047</td>
+            <td class="num">1.2×</td></tr>
+        <tr><td>T², largest route family</td><td class="num">6.5%</td>
+            <td class="num">5.2%</td><td class="num">0.0051</td>
+            <td class="num">1.5×</td></tr>
+        <tr><td>XGBoost model A</td><td class="num">—</td><td class="num">—</td>
+            <td class="num win">0.0244</td><td class="num win">6.2×</td></tr>
+      </table>
+      <div class="note">The naive chart's 46% recall is an illusion — it comes
+      from alarming on <strong>more than a third of all good products</strong>.
+      Restricted to the one route family where the assumption genuinely holds,
+      T² manages 1.5× random.</div>
+      <p><strong>SPC's failure here is structural, not statistical.</strong>
+      The plant does not have one process to chart. It has 7,927 — which is
+      exactly the argument for modelling the routing explicitly.</p>
+    </div>
+    <div>
+      <figure><img src="../03_bosch/figures/spc_baseline.png"
+        alt="Hotelling T-squared control charts over all products and within the largest route family">
+      <figcaption>Red = true failures. Left: imputation pushes the whole
+      population past the limit. Right: legitimate but blind.</figcaption>
+      </figure>
+      <figure><img src="../03_bosch/figures/gnn_vs_tabular.png"
+        alt="Capture curves for the two XGBoost variants and the GNN">
+      <figcaption>All three models track each other; the graph structure does
+      not separate them.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
   <div class="kicker">L3 · Bosch · the result I am proudest of</div>
   <h1>The graph features looked like a 43% win. They were not.</h1>
   <div class="cols">
@@ -291,11 +339,19 @@
         <tr><td>B: + path &amp; graph features</td><td class="num bad">0.099</td>
             <td class="num">0.102</td><td class="num">0.018</td>
             <td class="num">0.272</td></tr>
+        <tr><td>C: GNN on routing subgraphs</td><td class="num">0.062</td>
+            <td class="num">0.095</td><td class="num">0.018</td>
+            <td class="num">0.260</td></tr>
       </table>
       <p>MCC needs a threshold. At the <em>oracle</em> threshold — the best
-      either model could reach on test — the model <strong>without</strong>
+      any of them could reach on test — the model <strong>without</strong>
       graph features wins, and every threshold-free metric agrees.
       <code>path_risk</code> still ranked first of 263 features by gain.</p>
+      <p>Model C injects the structure a completely different way — each
+      product becomes a subgraph of stations it visited, so message passing
+      can combine a reading with its neighbours' along the route. It lands
+      with B, behind A. <strong>Two independent routes to the same
+      answer.</strong></p>
       <p><strong>Why:</strong> a path family's historical fail rate does not
       carry forward. Across 108 families with ≥200 products in both windows,
       Pearson r = 0.23, <strong>Spearman ρ = 0.09 (p = 0.36)</strong>, while
@@ -373,12 +429,16 @@
     <div>
       <h2>The transferable habit</h2>
       <p>Every one of these projects has a place where the obvious reading of
-      the numbers was wrong: a 43% MCC gain that vanished at the oracle
-      threshold, a feature-selection win that a random control erased, an R²
-      inflated by bimodality, a tool-ageing hypothesis that reversed.</p>
-      <p>Catching those cost me one extra diagnostic each — an oracle
-      threshold, a random control, a within-cluster split, a stratified error
-      table. That is the habit I would bring to a yield team.</p>
+      the numbers was wrong:</p>
+      <table>
+        <tr><th>looked true</th><th>the check</th></tr>
+        <tr><td>graph features lift MCC 43%</td><td>oracle threshold</td></tr>
+        <tr><td>hub selection beats mutual info</td><td>random control</td></tr>
+        <tr><td>virtual metrology R² 0.993</td><td>within-cluster fit</td></tr>
+        <tr><td>error grows with tool wear</td><td>stratified error table</td></tr>
+      </table>
+      <p>Each cost one extra diagnostic. None of them needed a bigger model.
+      That is the habit I would bring to a yield team.</p>
       <div class="note">Cross-domain note, kept short: the network analyses
       come from fMRI functional connectivity — correlate channels, threshold,
       rank by degree centrality. Same mathematics, different network. The
