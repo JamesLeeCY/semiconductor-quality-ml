@@ -41,12 +41,17 @@ extra diagnostic said another. Those diagnostics are the actual work.
 
 ## Reading order
 
-1. [TALKING_POINTS.md](TALKING_POINTS.md) — the interview index, every claim
-   traced to a script.
-2. [slides/interview_deck.html](slides/interview_deck.html) — 10-minute deck;
-   open in a browser, arrow keys to navigate, `P` to print.
-3. [reports/index.html](reports/index.html) — all four write-ups in one
-   browsable page (`python build_report.py` regenerates it).
+**→ Start here: [jamesleecy.github.io/semiconductor-quality-ml](https://jamesleecy.github.io/semiconductor-quality-ml/)**
+
+| | |
+|---|---|
+| [▶ 10-minute deck](https://jamesleecy.github.io/semiconductor-quality-ml/slides/interview_deck.html) | 12 slides; arrow keys to navigate, `P` to print |
+| [📄 Full report](https://jamesleecy.github.io/semiconductor-quality-ml/reports/index.html) | all five write-ups, figures and tables in one page |
+| [TALKING_POINTS.md](TALKING_POINTS.md) | interview index, every claim traced to a script |
+
+Those two HTML pages are served by GitHub Pages, so the links render as
+pages rather than source. `python build_report.py` regenerates the report
+from the READMEs, which stay the single source of truth.
 
 Shared engineering principles (enforced in every sub-project):
 
