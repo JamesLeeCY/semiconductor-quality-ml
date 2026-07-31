@@ -45,6 +45,36 @@ the L2 inspection stations entirely) fail at 1.28%, roughly double the 0.67%
 of the otherwise-identical route that passes through L2_S26
 (`outputs/paths_highest_fail_rate.csv`).
 
+## The SPC baseline, and why it cannot work on a multi-route plant
+
+Before claiming ML is needed, run the chart a process engineer would reach
+for. Hotelling T² compares a unit's measurement vector to an in-control mean
+and covariance — which presumes **every unit is measured the same way**. With
+7,927 distinct routes, most measurement slots are empty for most products,
+and those blanks are stations never visited, not readings that went missing.
+
+So [spc_baseline.py](spc_baseline.py) runs the chart twice:
+
+| baseline | n test | recall @UCL | false alarms | PR-AUC | random |
+|---|---|---|---|---|---|
+| T² over all products (median-imputed) | 354,950 | 46.1% | **35.9%** | 0.0047 | 0.0039 |
+| T² within the largest route family | 8,755 | 6.5% | 5.2% | 0.0051 | 0.0035 |
+| *XGBoost model A, for comparison* | 354,950 | — | — | **0.0244** | 0.0039 |
+
+The naive chart's 46% recall is an illusion: it comes from alarming on
+**more than a third of all good products**, and its PR-AUC is 1.2× random —
+essentially no ranking power. Imputation made routing differences look like
+process excursions.
+
+Restricted to the largest route family (58,379 products sharing 24
+measurement columns), where the assumption genuinely holds, T² is legitimate
+and scores 1.5× random. Still negligible.
+
+**That is the honest bar: SPC runs at 1.2–1.5× random here, ML at 6.2×.**
+And the reason SPC fails is structural rather than statistical — the plant
+does not have one process to chart, it has 7,927 of them. Which is precisely
+the argument for modelling the routing explicitly.
+
 ## Result 2 — the graph features do *not* improve prediction, and that is the interesting part
 
 Ablation under one temporal split (fit 650,740 / val 177,475 / test 354,950,
@@ -55,13 +85,22 @@ all are dropped rather than silently sorted into test):
 |---|---|---|---|---|---|---|
 | A: station aggregates + routing | 0.069 | **0.112** | **0.024** | **0.287** | **0.165** | **0.129** |
 | B: + path & graph features | **0.099** | 0.102 | 0.018 | 0.272 | 0.144 | 0.107 |
+| C: GNN on routing subgraphs | 0.062 | 0.095 | 0.018 | 0.260 | 0.122 | 0.086 |
 
 Read only the first column and the graph features look like a 43% MCC win.
 They are not. MCC depends on a threshold, and at the **oracle** threshold —
-the best either model could possibly achieve on test — model A is *ahead*
-(0.112 vs 0.102). Model B's apparent gain was its validation threshold
-happening to land closer to its test optimum. Every threshold-free metric
-(PR-AUC, capture, recall@1%FPR) says model A ranks better.
+the best any of them could possibly achieve on test — model A is *ahead*
+(0.112 vs 0.102 vs 0.095). Model B's apparent gain was its validation
+threshold happening to land closer to its test optimum. Every threshold-free
+metric (PR-AUC, capture, recall@1%FPR) says the plain tabular model A ranks
+best.
+
+Model C ([run_gnn.py](run_gnn.py)) injects the structure a second, entirely
+different way: each product becomes a subgraph whose nodes are the stations
+it visited, with that station's readings as node features and its route as
+the edges, so message passing can combine a reading with its neighbours'
+along the route. It lands with model B, behind A. **Two independent ways of
+adding the graph, same answer.**
 
 That gap between MCC@val (0.069) and MCC@oracle (0.112) for model A is worth
 its own note: even the *threshold* does not transfer across time here,
@@ -71,6 +110,15 @@ XGBoost *loves* the graph block — `path_risk` ranks **first** by gain, ahead
 of every station measurement (`figures/attribution_importance.png`). Yet it
 makes the model worse. Importance measures what a model leaned on, not
 whether leaning helped.
+
+![GNN vs tabular capture curves](figures/gnn_vs_tabular.png)
+
+One fairness note that changed the GNN's numbers materially: training is
+subsampled (25 negatives per failure — 1.18M products is far more than a CPU
+GNN needs), but **validation and test are kept at full prevalence**. An
+earlier run picked thresholds on a subsampled validation set at 3.85%
+positives and they did not transfer to a 0.40% test set, inflating cost per
+part 5×. Thresholds have to be chosen at the prevalence they will face.
 
 The diagnosis is in [diagnose_encoding.py](diagnose_encoding.py):
 
