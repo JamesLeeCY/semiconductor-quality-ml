@@ -19,6 +19,7 @@ REPORTS = ROOT / "reports"
 
 PAGES = [
     ("overview", "Overview", ROOT / "README.md"),
+    ("explainer", "白話技術文件 (zh-TW)", ROOT / "docs" / "白話技術文件.md"),
     ("talking-points", "Talking points", ROOT / "TALKING_POINTS.md"),
     ("secom", "L1 · SECOM", ROOT / "01_secom" / "README.md"),
     ("phm", "L2 · PHM CMP", ROOT / "02_phm_cmp" / "README.md"),

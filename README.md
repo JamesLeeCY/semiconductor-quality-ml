@@ -46,8 +46,9 @@ extra diagnostic said another. Those diagnostics are the actual work.
 | | |
 |---|---|
 | [▶ 10-minute deck](https://jamesleecy.github.io/semiconductor-quality-ml/slides/interview_deck.html) | 12 slides; arrow keys to navigate, `P` to print |
-| [📄 Full report](https://jamesleecy.github.io/semiconductor-quality-ml/reports/index.html) | all five write-ups, figures and tables in one page |
+| [📄 Full report](https://jamesleecy.github.io/semiconductor-quality-ml/reports/index.html) | all six write-ups, figures and tables in one page |
 | [TALKING_POINTS.md](TALKING_POINTS.md) | interview index, every claim traced to a script |
+| [白話技術文件](docs/白話技術文件.md) | plain-language explainer in Traditional Chinese — the whole project explained with everyday analogies, no prior ML knowledge assumed |
 
 Those two HTML pages are served by GitHub Pages, so the links render as
 pages rather than source. `python build_report.py` regenerates the report

@@ -56,7 +56,7 @@ hr { border:none; border-top:1px solid var(--line); margin:2.2em 0; }
 }
 </style></head><body>
 <div id="wrap">
-<nav><h2>Report</h2><a href="#overview" data-slug="overview">Overview</a><a class="sub" href="#overview::the-finding-that-ties-the-three-together">The finding that ties the three together</a><a class="sub" href="#overview::the-second-thread-four-times-the-obvious-reading-was-wrong">The second thread: four times the obvious reading was wrong</a><a class="sub" href="#overview::reading-order">Reading order</a><a class="sub" href="#overview::layout">Layout</a><a class="sub" href="#overview::status">Status</a><a class="sub" href="#overview::setup">Setup</a><a class="sub" href="#overview::data-and-licence">Data and licence</a><a href="#talking-points" data-slug="talking-points">Talking points</a><a class="sub" href="#talking-points::the-one-minute-version">The one-minute version</a><a class="sub" href="#talking-points::q-what-is-the-single-result-you-are-proudest-of">Q: What is the single result you are proudest of?</a><a class="sub" href="#talking-points::q-why-not-accuracy">Q: Why not accuracy?</a><a class="sub" href="#talking-points::q-why-temporal-splits-everywhere">Q: Why temporal splits everywhere?</a><a class="sub" href="#talking-points::q-how-do-you-know-your-good-result-isnt-leakage">Q: How do you know your good result isn't leakage?</a><a class="sub" href="#talking-points::per-project">Per project</a><a class="sub" href="#talking-points::q-what-would-you-do-differently-with-more-time">Q: What would you do differently with more time?</a><a class="sub" href="#talking-points::q-where-does-the-fmri-background-actually-come-in">Q: Where does the fMRI background actually come in?</a><a href="#secom" data-slug="secom">L1 · SECOM</a><a class="sub" href="#secom::business-problem">Business problem</a><a class="sub" href="#secom::what-was-done">What was done</a><a class="sub" href="#secom::results-test-period-oct-2008">Results (test period, Oct 2008)</a><a class="sub" href="#secom::the-honest-headline-drift-dominates">The honest headline: drift dominates</a><a class="sub" href="#secom::decision-guidance-explainability-actionability">Decision guidance (explainability → actionability)</a><a class="sub" href="#secom::why-these-metrics">Why these metrics</a><a class="sub" href="#secom::sensor-correlation-network-m4-and-why-it-changes-nothing">Sensor correlation network (M4) — and why it changes nothing</a><a href="#phm" data-slug="phm">L2 · PHM CMP</a><a class="sub" href="#phm::business-problem">Business problem</a><a class="sub" href="#phm::result">Result</a><a class="sub" href="#phm::recovering-the-withheld-labels">Recovering the withheld labels</a><a class="sub" href="#phm::method">Method</a><a class="sub" href="#phm::tool-ageing-the-hypothesis-is-not-supported-and-that-is-reported">Tool ageing: the hypothesis is not supported, and that is reported</a><a class="sub" href="#phm::reproducing">Reproducing</a><a class="sub" href="#phm::traps-avoided">Traps avoided</a><a class="sub" href="#phm::hand-crafted-features-vs-learned-representations-m4">Hand-crafted features vs learned representations (M4)</a><a href="#bosch" data-slug="bosch">L3 · Bosch</a><a class="sub" href="#bosch::business-problem">Business problem</a><a class="sub" href="#bosch::the-graph-is-reconstructed-not-given">The graph is reconstructed, not given</a><a class="sub" href="#bosch::result-1-attribution-works-and-it-points-at-one-station">Result 1 — attribution works, and it points at one station</a><a class="sub" href="#bosch::the-spc-baseline-and-why-it-cannot-work-on-a-multi-route-plant">The SPC baseline, and why it cannot work on a multi-route plant</a><a class="sub" href="#bosch::result-2-the-graph-features-do-not-improve-prediction-and-that-is-the-interesting-part">Result 2 — the graph features do not improve prediction, and that is the interesting part</a><a class="sub" href="#bosch::deliberately-not-done-the-magic-features">Deliberately not done: the "magic features"</a><a class="sub" href="#bosch::reproducing">Reproducing</a><a class="sub" href="#bosch::traps-avoided">Traps avoided</a></nav>
+<nav><h2>Report</h2><a href="#overview" data-slug="overview">Overview</a><a class="sub" href="#overview::the-finding-that-ties-the-three-together">The finding that ties the three together</a><a class="sub" href="#overview::the-second-thread-four-times-the-obvious-reading-was-wrong">The second thread: four times the obvious reading was wrong</a><a class="sub" href="#overview::reading-order">Reading order</a><a class="sub" href="#overview::layout">Layout</a><a class="sub" href="#overview::status">Status</a><a class="sub" href="#overview::setup">Setup</a><a class="sub" href="#overview::data-and-licence">Data and licence</a><a href="#explainer" data-slug="explainer">白話技術文件 (zh-TW)</a><a class="sub" href="#explainer::_2">目錄</a><a class="sub" href="#explainer::1">1. 先講一個故事</a><a class="sub" href="#explainer::2">2. 背景：晶片是怎麼做出來的，「良率」又是什麼</a><a class="sub" href="#explainer::3">3. 三份資料，三種不同的「形狀」</a><a class="sub" href="#explainer::4">4. 八個核心觀念（每個都有比喻）</a><a class="sub" href="#explainer::5">5. 三個子專案的故事</a><a class="sub" href="#explainer::6">6. 最精彩的部分：五次「看起來對，其實錯」</a><a class="sub" href="#explainer::7">7. 這個專案真正想說的一句話</a><a class="sub" href="#explainer::8">8. 名詞小辭典</a><a href="#talking-points" data-slug="talking-points">Talking points</a><a class="sub" href="#talking-points::the-one-minute-version">The one-minute version</a><a class="sub" href="#talking-points::q-what-is-the-single-result-you-are-proudest-of">Q: What is the single result you are proudest of?</a><a class="sub" href="#talking-points::q-why-not-accuracy">Q: Why not accuracy?</a><a class="sub" href="#talking-points::q-why-temporal-splits-everywhere">Q: Why temporal splits everywhere?</a><a class="sub" href="#talking-points::q-how-do-you-know-your-good-result-isnt-leakage">Q: How do you know your good result isn't leakage?</a><a class="sub" href="#talking-points::per-project">Per project</a><a class="sub" href="#talking-points::q-what-would-you-do-differently-with-more-time">Q: What would you do differently with more time?</a><a class="sub" href="#talking-points::q-where-does-the-fmri-background-actually-come-in">Q: Where does the fMRI background actually come in?</a><a href="#secom" data-slug="secom">L1 · SECOM</a><a class="sub" href="#secom::business-problem">Business problem</a><a class="sub" href="#secom::what-was-done">What was done</a><a class="sub" href="#secom::results-test-period-oct-2008">Results (test period, Oct 2008)</a><a class="sub" href="#secom::the-honest-headline-drift-dominates">The honest headline: drift dominates</a><a class="sub" href="#secom::decision-guidance-explainability-actionability">Decision guidance (explainability → actionability)</a><a class="sub" href="#secom::why-these-metrics">Why these metrics</a><a class="sub" href="#secom::sensor-correlation-network-m4-and-why-it-changes-nothing">Sensor correlation network (M4) — and why it changes nothing</a><a href="#phm" data-slug="phm">L2 · PHM CMP</a><a class="sub" href="#phm::business-problem">Business problem</a><a class="sub" href="#phm::result">Result</a><a class="sub" href="#phm::recovering-the-withheld-labels">Recovering the withheld labels</a><a class="sub" href="#phm::method">Method</a><a class="sub" href="#phm::tool-ageing-the-hypothesis-is-not-supported-and-that-is-reported">Tool ageing: the hypothesis is not supported, and that is reported</a><a class="sub" href="#phm::reproducing">Reproducing</a><a class="sub" href="#phm::traps-avoided">Traps avoided</a><a class="sub" href="#phm::hand-crafted-features-vs-learned-representations-m4">Hand-crafted features vs learned representations (M4)</a><a href="#bosch" data-slug="bosch">L3 · Bosch</a><a class="sub" href="#bosch::business-problem">Business problem</a><a class="sub" href="#bosch::the-graph-is-reconstructed-not-given">The graph is reconstructed, not given</a><a class="sub" href="#bosch::result-1-attribution-works-and-it-points-at-one-station">Result 1 — attribution works, and it points at one station</a><a class="sub" href="#bosch::the-spc-baseline-and-why-it-cannot-work-on-a-multi-route-plant">The SPC baseline, and why it cannot work on a multi-route plant</a><a class="sub" href="#bosch::result-2-the-graph-features-do-not-improve-prediction-and-that-is-the-interesting-part">Result 2 — the graph features do not improve prediction, and that is the interesting part</a><a class="sub" href="#bosch::deliberately-not-done-the-magic-features">Deliberately not done: the "magic features"</a><a class="sub" href="#bosch::reproducing">Reproducing</a><a class="sub" href="#bosch::traps-avoided">Traps avoided</a></nav>
 <main><section class="page" id="overview"><h1 id="semiconductor-quality-ml-structure-driven-method-selection">Semiconductor Quality ML — Structure-Driven Method Selection</h1>
 <p>Three public manufacturing datasets, three data structures, three deliberately
 different strategies. The claim this portfolio makes: <strong>method choice should
@@ -164,11 +164,15 @@ extra diagnostic said another. Those diagnostics are the actual work.</p>
 </tr>
 <tr>
 <td><a href="https://jamesleecy.github.io/semiconductor-quality-ml/reports/index.html">📄 Full report</a></td>
-<td>all five write-ups, figures and tables in one page</td>
+<td>all six write-ups, figures and tables in one page</td>
 </tr>
 <tr>
 <td><a href="#talking-points">TALKING_POINTS.md</a></td>
 <td>interview index, every claim traced to a script</td>
+</tr>
+<tr>
+<td><a href="#explainer">白話技術文件</a></td>
+<td>plain-language explainer in Traditional Chinese — the whole project explained with everyday analogies, no prior ML knowledge assumed</td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +250,566 @@ terms — including Kaggle's competition rules, which require accepting them
 before the Bosch data can be downloaded.</p>
 <p><em>Method-transfer note: the network analyses (sensor correlation networks,
 station-graph centrality) transfer directly from fMRI functional-connectivity
-/ degree-centrality work — same math, different domain.</em></p></section><section class="page" id="talking-points"><h1 id="interview-talking-points">Interview talking points</h1>
+/ degree-centrality work — same math, different domain.</em></p></section><section class="page" id="explainer"><h1 id="_1">這個專案在做什麼？—— 高中生也能讀懂的版本</h1>
+<blockquote>
+<p>這份文件用日常比喻解釋整個專案。所有專業名詞第一次出現時都會附上英文原文，
+方便你之後自己查資料。看完這份，你應該能跟別人解釋「這個專案在幹嘛、為什麼
+這樣做、發現了什麼」。</p>
+<p>想看嚴謹版本：<a href="#overview">英文主文件</a>、<a href="#talking-points">面試問答索引</a>。</p>
+</blockquote>
+<hr />
+<h2 id="_2">目錄</h2>
+<ol>
+<li><a href="#1-先講一個故事">先講一個故事</a></li>
+<li><a href="#2-背景晶片是怎麼做出來的良率又是什麼">背景：晶片是怎麼做出來的，「良率」又是什麼</a></li>
+<li><a href="#3-三份資料三種不同的形狀">三份資料，三種不同的「形狀」</a></li>
+<li><a href="#4-八個核心觀念每個都有比喻">八個核心觀念（每個都有比喻）</a></li>
+<li><a href="#5-三個子專案的故事">三個子專案的故事</a></li>
+<li><a href="#6-最精彩的部分五次看起來對其實錯">最精彩的部分：五次「看起來對，其實錯」</a></li>
+<li><a href="#7-這個專案真正想說的一句話">這個專案真正想說的一句話</a></li>
+<li><a href="#8-名詞小辭典">名詞小辭典</a></li>
+</ol>
+<hr />
+<h2 id="1">1. 先講一個故事</h2>
+<p>想像你在一間手搖飲料店打工，一天做 1000 杯。其中大概有 6 杯做壞了——糖放錯、
+封膜沒封好之類的。</p>
+<p>老闆給你一個任務：<strong>在飲料送出去之前，把壞掉的那幾杯找出來。</strong></p>
+<p>你手上有什麼？店裡有一堆感測器，記錄每一杯的「糖漿流量」「封膜機溫度」「攪拌
+秒數」……共 590 個數字。你要用這 590 個數字，猜出哪幾杯是壞的。</p>
+<p>聽起來很簡單？來看看幾個陷阱：</p>
+<p><strong>陷阱一。</strong> 你可以直接說「全部都是好的」，這樣你的<strong>準確率是 99.4%</strong>。
+聽起來超厲害，但你一杯壞的都沒抓到，完全沒用。</p>
+<p><strong>陷阱二。</strong> 抓錯跟漏抓的代價完全不一樣。把好的飲料誤判成壞的，頂多是多檢查
+一次，浪費幾秒鐘。但壞的飲料送到客人手上，客人生氣、退款、給負評——代價差
+<strong>一百倍</strong>。</p>
+<p><strong>陷阱三。</strong> 你用上個月的資料訓練出一套判斷方法。但這個月店裡換了新機器、
+換了新糖漿供應商，整個製程都變了。你的方法還準嗎？</p>
+<p>這個專案，就是在半導體工廠（晶圓廠）裡做同樣的事，只是規模大得多、代價高得多。
+而上面那三個陷阱，正好對應到專案裡最重要的三個觀念。</p>
+<hr />
+<h2 id="2">2. 背景：晶片是怎麼做出來的，「良率」又是什麼</h2>
+<h3 id="_3">晶圓與晶片</h3>
+<p>手機、電腦裡的晶片，是從一片圓形的矽晶片上切下來的。那片圓的東西叫
+<strong>晶圓（wafer）</strong>，大概像一張大光碟。一片晶圓上可以切出幾百顆晶片。</p>
+<p>做晶片的過程，是在晶圓上一層一層堆疊材料、再一層一層刻出電路，中間可能要經過
+<strong>幾百道製程步驟</strong>。每一步都可能出錯。</p>
+<h3 id="_4">良率</h3>
+<p><strong>良率（yield）</strong> 就是「做出來的東西裡面，有多少是好的」。</p>
+<p>良率對晶圓廠是生死問題。因為蓋一座晶圓廠要花好幾千億，機台一天都不能停；如果
+良率從 95% 掉到 90%，等於每 20 片就多報廢 1 片，一年損失是天文數字。</p>
+<p>所以晶圓廠有一整個部門在做一件事：<strong>盡早發現異常，找出原因，修好它。</strong></p>
+<h3 id="_5">這個專案的定位</h3>
+<p>這個專案就是在模擬那個部門的工作，用的是網路上公開的三份真實製造資料。</p>
+<hr />
+<h2 id="3">3. 三份資料，三種不同的「形狀」</h2>
+<p>這是整個專案最核心的想法，也是它跟一般「做三個機器學習練習」最不一樣的地方。</p>
+<p><strong>同樣是「製造業的資料」，資料的「形狀」可以完全不同。而形狀不同，該用的方法
+就不同。</strong></p>
+<p>用比喻來說，就像：</p>
+<table>
+<thead>
+<tr>
+<th>資料形狀</th>
+<th>生活中的類比</th>
+<th>這個專案的資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一張快照</strong></td>
+<td>學生的成績單：只有一組數字，沒有時間順序</td>
+<td>SECOM</td>
+</tr>
+<tr>
+<td><strong>一段錄影</strong></td>
+<td>學生一整天的心跳紀錄：一連串隨時間變化的數字</td>
+<td>PHM 2016 CMP</td>
+</tr>
+<tr>
+<td><strong>一張地圖</strong></td>
+<td>學生的選課路線：先修哪一科、再修哪一科，形成一張網</td>
+<td>Bosch</td>
+</tr>
+</tbody>
+</table>
+<p>如果你把「錄影」硬壓成「快照」（只取平均值），你就丟掉了時間的資訊。
+如果你把「地圖」硬攤成「表格」，你就丟掉了「誰連到誰」的資訊。</p>
+<p>所以這個專案的主張是：<strong>先看資料是什麼形狀，再決定用什麼方法</strong>，而不是拿同一
+招套三次。</p>
+<p>具體來說：</p>
+<ul>
+<li><strong>L1 靜態快照 → SECOM</strong>：一片晶圓 = 590 個感測器讀數。用「不平衡分類」。</li>
+<li><strong>L2 時間序列 → PHM CMP</strong>：一片晶圓 = 一段研磨過程的軌跡。用「時間序列迴歸」。</li>
+<li><strong>L3 流程圖 → Bosch</strong>：一個產品 = 一條穿越 52 個工作站的路線。用「圖分析」。</li>
+</ul>
+<hr />
+<h2 id="4">4. 八個核心觀念（每個都有比喻）</h2>
+<h3 id="_6">觀念一：為什麼「準確率」是騙人的</h3>
+<p><strong>準確率（accuracy）</strong> = 猜對的比例。</p>
+<p>問題在於，當「壞的」很稀有時，準確率會嚴重誤導人。</p>
+<blockquote>
+<p><strong>比喻。</strong> 有個醫生宣稱他診斷罕見病的準確率是 99.9%。聽起來神醫？
+結果他的方法是：<strong>對每個病人都說「你沒病」</strong>。因為這個病本來就只有
+0.1% 的人得，所以他自然就對了 99.9%。</p>
+</blockquote>
+<p>在這個專案裡：
+- SECOM 的壞晶圓只佔 <strong>6.6%</strong> → 全猜「好」就有 93.4% 準確率
+- Bosch 的不良品只佔 <strong>0.58%</strong> → 全猜「好」就有 99.4% 準確率</p>
+<p>所以這個專案<strong>完全禁用準確率</strong>，改用其他指標：</p>
+<ul>
+<li><strong>PR-AUC</strong>：專門衡量「在稀有事件上，你排序排得好不好」。可以想成
+  「你把可疑的排在前面的能力有多強」。</li>
+<li><strong>capture@20%（前 20% 攔截率）</strong>：這是最貼近現實的指標。工廠每天只有能力
+  複檢 20% 的產品，那麼「照你的排序去檢查前 20%，能抓到全部不良品的幾成？」
+  如果隨機亂檢查，抓到 20%；如果你的模型能抓到 27%，那就是真的有幫助。</li>
+</ul>
+<h3 id="_7">觀念二：犯錯的代價不對稱</h3>
+<p>漏掉一個壞品（<strong>False Negative，偽陰性</strong>）跟誤判一個好品（<strong>False Positive，
+偽陽性</strong>），代價差很多。</p>
+<blockquote>
+<p><strong>比喻。</strong> 機場安檢。把一瓶洗髮精誤認成危險物品，代價是旅客被多攔一分鐘。
+把真的危險物品放過去，代價是一場災難。所以安檢寧可誤判也不能漏掉——這就是
+「代價不對稱」。</p>
+</blockquote>
+<p>這個專案把這個比例明確寫出來：SECOM 設 <strong>100:1</strong>，Bosch 設 <strong>50:1</strong>。</p>
+<h3 id="05">觀念三：門檻不能預設 0.5</h3>
+<p>模型輸出的不是「是」或「否」，而是一個 0 到 1 的<strong>機率</strong>，例如 0.23。
+你要自己決定：超過多少才判定為「壞」？這個數字叫<strong>門檻（threshold）</strong>。</p>
+<p>大部分人直接用 0.5。但如果漏掉的代價是誤判的 100 倍，你當然應該<strong>寧可錯殺</strong>，
+把門檻調低很多。</p>
+<p>這個專案的做法是畫一條<strong>「門檻 vs 預期總成本」曲線</strong>，找成本最低的那個點。</p>
+<p>實際結果：SECOM 的最佳門檻落在 <strong>0.01 到 0.21</strong> 之間，離 0.5 非常遠。
+如果傻傻用 0.5，成本會高好幾倍。</p>
+<h3 id="_8">觀念四：不能隨機切資料（資料洩漏）</h3>
+<p>訓練模型時，要把資料分成「訓練用」跟「測試用」。多數教學會說「隨機切七三分」。</p>
+<p><strong>但只要資料有時間順序，隨機切就是作弊。</strong></p>
+<blockquote>
+<p><strong>比喻。</strong> 你要考驗一個學生會不會解題，於是從題庫抽 70% 給他練習、30% 考他。
+但如果題庫是按時間排的（第 1 題到第 100 題是照課程進度出的），隨機抽就等於
+讓他先看過「未來」的題目再回頭考「過去」。他的成績會虛高，
+但真正上考場（面對全新的題目）就會崩盤。</p>
+</blockquote>
+<p>這叫 <strong>資料洩漏（data leakage）</strong>。</p>
+<p>正確做法是 <strong>時間切分（temporal split）</strong>：前面 70% 的時間拿來訓練，
+後面 30% 拿來測試，模擬「用過去的資料預測未來」的真實情境。</p>
+<p>這個專案把三件事列為紅線：
+1. 有時間戳的資料絕不隨機切
+2. 補缺失值、標準化的統計量只能從訓練資料算（不能偷看測試資料）
+3. 一片晶圓的不同階段紀錄不能被拆到兩邊（叫 <strong>group-aware split，分組切分</strong>）</p>
+<blockquote>
+<p>第 3 點的比喻：同一位學生的期中考跟期末考，不能一張放練習、一張放考試——
+因為兩張考卷太像了，等於變相偷看。</p>
+</blockquote>
+<h3 id="drift">觀念五：Drift（漂移）——模型會過期</h3>
+<p><strong>Drift</strong> 是指：資料的分布隨時間改變，導致模型慢慢失效。</p>
+<blockquote>
+<p><strong>比喻。</strong> 你花三個月摸熟了學校餐廳的菜色，知道週三的咖哩最好吃。
+但暑假後餐廳換了廠商，整個菜單重來——你那套經驗全部作廢。</p>
+</blockquote>
+<p>這個專案怎麼偵測 drift？用一個叫 <strong>PSI（Population Stability Index，族群穩定
+度指標）</strong> 的東西。它衡量「現在的資料分布，跟訓練時差多少」。</p>
+<ul>
+<li>PSI &lt; 0.1：穩定</li>
+<li>PSI 0.1 ~ 0.25：有點變了</li>
+<li>PSI &gt; 0.25：<strong>該重新訓練了</strong></li>
+</ul>
+<h3 id="spc">觀念六：SPC 管制圖——工程師的第一直覺</h3>
+<p><strong>SPC（Statistical Process Control，統計製程管制）</strong> 是工廠用了幾十年的老方法。</p>
+<blockquote>
+<p><strong>比喻。</strong> 體溫計。正常人體溫 36.5 度上下浮動，你畫兩條線（上限 37.5、
+下限 35.5），超出去就代表「不正常，要注意」。</p>
+</blockquote>
+<p><strong>Hotelling T²</strong> 是它的多變量版本——不只看一個數字，而是同時看幾百個感測器，
+算出一個「整體有多不正常」的分數。</p>
+<p>這個專案堅持<strong>先做 SPC 再做機器學習</strong>，理由是：現場工程師一定會先問
+「用管制圖不就好了嗎？」你必須先證明管制圖的極限在哪，機器學習才站得住腳。</p>
+<h3 id="virtual-metrology">觀念七：虛擬量測（Virtual Metrology）</h3>
+<p>有些品質指標，量起來又慢又貴。</p>
+<blockquote>
+<p><strong>比喻。</strong> 你想知道一鍋湯夠不夠鹹，最準的方法是拿去實驗室化驗鈉含量——
+但那要三天。有沒有可能用「加了多少鹽、煮了多久、水量多少」這些<strong>過程中就
+知道的資訊</strong>，直接推算出鹹度？</p>
+</blockquote>
+<p>這就是虛擬量測：<strong>用製程中的感測器資料，即時「算」出原本要花大錢實際去量的
+品質指標。</strong></p>
+<p>這個專案的 L2（CMP 研磨製程）就是在做這個：用研磨過程中的 19 個感測器訊號，
+預測「這片晶圓被磨掉了多少材料」（<strong>MRR，材料移除率</strong>）。</p>
+<h3 id="graph">觀念八：把表格變成圖（Graph）</h3>
+<p><strong>圖（graph）</strong> 是「點」跟「線」組成的結構。點叫<strong>節點（node）</strong>，
+線叫<strong>邊（edge）</strong>。</p>
+<blockquote>
+<p><strong>比喻。</strong> 捷運路網圖。每個車站是一個節點，站跟站之間的軌道是邊。
+你可以問：哪一站是最重要的轉乘樞紐？哪條路線的誤點率最高？</p>
+</blockquote>
+<p>Bosch 的資料表面上是一張大表格，但它的<strong>欄位名稱藏著結構</strong>：
+<code>L3_S36_F3939</code> 意思是「產線 3、工作站 36、第 3939 號量測值」。</p>
+<p>再加上每個工作站都有時間戳，就能知道每個產品<strong>經過哪些站、順序是什麼</strong>——
+這樣就能把一張表格<strong>重建成一張工廠流程圖</strong>。</p>
+<p>這正是這個專案 L3 的核心：從 118 萬個產品的資料裡，重建出
+<strong>52 個工作站、243 條轉移路徑、7,927 條不同的生產路線</strong>。</p>
+<hr />
+<h2 id="5">5. 三個子專案的故事</h2>
+<h3 id="l1-secom">L1 · SECOM：稀有的壞晶圓，和一座一直在變的工廠</h3>
+<p><strong>資料</strong>：1,567 片晶圓 × 590 個感測器，6.6% 是壞的，橫跨 3 個月。</p>
+<p><strong>做了什麼</strong>：先做 SPC 管制圖當基準線，再做機器學習，門檻用成本曲線決定，
+最後監控 drift。</p>
+<p><strong>結果，以及一個誠實的結論</strong>：</p>
+<p>模型表現只比隨機好一點點（PR-AUC 0.085，隨機是 0.055）。一般人會想辦法
+調參數把數字弄漂亮，但這個專案選擇去問「<strong>為什麼這麼難？</strong>」</p>
+<p>答案在 drift 分析裡，而且非常清楚：</p>
+<ul>
+<li><strong>標籤本身在漂移。</strong> 每週的不良率從 7 月底的 <strong>23%</strong> 一路降到 10 月的
+  <strong>1~5%</strong>。這是典型的「良率爬坡」——新產品線剛開始問題很多，工程師一邊做
+  一邊修，三個月後製程穩定了。</li>
+<li><strong>特徵也在漂移。</strong> 測試期的三個時段裡，每次都有 <strong>55~66% 的感測器</strong> PSI
+  超過 0.25 的行動線。</li>
+</ul>
+<p><strong>所以真正的結論不是「我做了一個模型」，而是「在這種環境下，監控與重新訓練的
+機制，比選哪個模型重要得多」。</strong></p>
+<blockquote>
+<p>這也解釋了一件事：網路上很多 SECOM 的教學能做到很高的分數，那是因為他們
+用了隨機切分（偷看未來）。誠實地按時間切，題目就變難很多——
+而<strong>那個落差本身，就是洩漏的大小</strong>。</p>
+</blockquote>
+<h3 id="l2-phm-cmp">L2 · PHM CMP：這份資料本來已經找不到了</h3>
+<p><strong>資料</strong>：1,981 次研磨、67 萬筆軌跡紀錄、19 個有真實物理名稱的感測器
+（研磨壓力、漿料流量、晶圓轉速……）。</p>
+<p><strong>先講一段找資料的過程</strong>，因為這也是專案的一部分：</p>
+<p>這是 2016 年一場比賽的資料。比賽結束後：
+1. 主辦單位官網上的下載連結<strong>已經失效</strong>（點下去是 404）
+2. 官方的測試集答案檔<strong>每一格都是問號</strong>（比賽結束後標準答案沒有公開）</p>
+<p>我做了兩件事把它救回來：
+1. 從 <strong>Internet Archive（網路時光機）</strong> 找到 2018 年的存檔，把原始資料抓回來
+2. 發現有人把測試集的真實答案單獨傳到 Kaggle 上——那個檔案只有 5.6 KB，
+   單獨看毫無用處（沒有任何感測器資料），但它的 <strong>424 筆 (晶圓, 階段) 編號跟
+   官方測試集 100% 完全吻合</strong></p>
+<p>把兩邊拼起來，就能<strong>在真正的官方比賽測試集上評分</strong>，而不是自己隨便切一份來
+自我感覺良好。</p>
+<p><strong>結果</strong>：XGBoost 在官方測試集上 <strong>MSE 6.24、平均誤差 1.82</strong>。
+材料移除率的範圍是 57 到 160，所以平均誤差大約是 <strong>2%</strong>——這個精度已經到了
+「日常生產可以用虛擬量測取代實際量測」的程度。</p>
+<p><strong>但這裡有個誠實的補充</strong>（很重要）：</p>
+<p>模型的 R² 是 0.993，看起來完美。但這個數字被灌水了。因為研磨結果其實分成
+<strong>兩群</strong>（一群集中在 75 附近，另一群在 150 附近，中間幾乎沒有）。</p>
+<blockquote>
+<p><strong>比喻。</strong> 你要預測班上同學的身高，但這個「班」其實是小學生跟大學生混在一起。
+你只要能分辨誰是小學生誰是大學生，就能猜得「很準」——但這不代表你真的懂身高。</p>
+</blockquote>
+<p>所以專案另外報了「<strong>只看主要那一群</strong>」的成績：<strong>R² 0.897</strong>。這才是真正反映
+量測精度的數字。</p>
+<h3 id="l3-bosch">L3 · Bosch：從「預測不良」升級到「找出兇手」</h3>
+<p><strong>資料</strong>：118 萬個產品、4.7 GB、約 2,100 個欄位，只有 <strong>0.58%</strong> 是不良品。</p>
+<p><strong>誠實聲明</strong>：Bosch 是汽車零件廠，不是半導體。之所以用它，是因為它是唯一一份
+<strong>欄位名稱完整編碼了產線結構</strong>的公開資料。晶圓廠的製程流程結構是同一種形狀，
+所以方法可以直接遷移——面試主管在意的是方法能力，不是資料姓不姓半導體。</p>
+<p><strong>最有價值的發現</strong>：</p>
+<p>重建流程圖之後，算出每個工作站的不良率，結果非常清楚：</p>
+<blockquote>
+<p><strong>L3_S32 這個工作站的不良率是 4.51%，是整體平均 0.58% 的 7.8 倍。</strong>
+其他 51 個站沒有一個超過 1.5 倍。</p>
+</blockquote>
+<p>這是一個明天就可以派工程師去查的具體結論。<strong>這就是「歸因」的價值——
+不只告訴你「這個產品可能會壞」，而是告訴你「去修 32 號站」。</strong></p>
+<p>另外還發現：有些產品的路線<strong>跳過了 L2 的檢查站</strong>（走 L1_S24 → L3_S29），
+這些產品的不良率是 1.28%，大約是走完整路線（經過 L2_S26）的 0.67% 的<strong>兩倍</strong>。
+這是一個生產排程政策的問題，不是模型的問題。</p>
+<p><strong>還有一個關於 SPC 的漂亮發現</strong>：</p>
+<p>我對 Bosch 也做了 Hotelling T² 管制圖，結果它幾乎沒有鑑別力。但失敗的原因
+<strong>不是統計上的，而是結構上的</strong>：</p>
+<blockquote>
+<p>Hotelling T² 的前提是「每個產品都以<strong>同樣的方式</strong>被量測」。
+但這座工廠有 <strong>7,927 條不同路線</strong>，每個產品只經過其中一部分站，
+所以大部分的量測欄位對大部分產品來說是空的。</p>
+<p><strong>比喻。</strong> 你想用「全班平均」判斷一個學生是否異常，但這個班每個人選的課
+都不一樣——有人修了物理沒修化學，有人相反。你根本沒有一套共同的科目可以比。</p>
+</blockquote>
+<p>天真地補值之後，管制圖確實抓到 46% 的不良品，但代價是<strong>對超過三分之一的良品
+發警報</strong>，而且 PR-AUC 只有隨機的 1.2 倍（等於沒有鑑別力，只是在亂叫）。
+限縮到單一路線家族（前提真正成立的地方）也只有 1.5 倍。相比之下，
+機器學習是 <strong>6.2 倍</strong>。</p>
+<hr />
+<h2 id="6">6. 最精彩的部分：五次「看起來對，其實錯」</h2>
+<p>這是整個專案最值得學的地方。<strong>每一次，第一眼的數字都指向一個結論；
+每一次，多做一個檢查就翻盤了。</strong></p>
+<h3 id="43">第一次：圖特徵讓分數進步 43%？</h3>
+<p><strong>看起來</strong>：把流程圖的資訊加進模型後，MCC（Bosch 比賽的官方指標）從 0.069
+升到 0.099，進步 43%。而且「路徑風險」這個特徵在重要度排名<strong>第一</strong>，
+勝過所有 263 個特徵。</p>
+<p><strong>多做的檢查</strong>：MCC 需要先選一個門檻才算得出來。所以我另外算了「<strong>oracle 門檻</strong>」
+——假設你有神仙般的運氣，在測試集上選到最好的門檻，你最多能拿幾分？</p>
+<p><strong>結果翻盤</strong>：在 oracle 門檻下，<strong>沒有圖特徵的模型反而贏</strong>（0.112 vs 0.102）。
+而且所有不需要門檻的指標（PR-AUC、攔截率）也都說沒有圖特徵的比較好。</p>
+<p>那 43% 是怎麼來的？純粹是<strong>運氣</strong>——加了圖特徵的模型，剛好在驗證集選到一個
+比較接近測試集最佳值的門檻。</p>
+<p><strong>為什麼會這樣？</strong> 我又做了一個診斷：一條生產路線「過去的不良率」，
+能不能預測它「未來的不良率」？</p>
+<p>答案是<strong>幾乎不能</strong>（Spearman 相關係數 0.09，p 值 0.36，統計上不顯著）。
+同時整體不良率還從 0.66% 降到 0.40%。</p>
+<blockquote>
+<p>所以模型記住的是一個<strong>當時的水位</strong>，而不是這條路線的<strong>本質</strong>。
+就像你記住「上學期三年二班平均 85 分」，但這學期換了老師換了考卷，
+這個數字完全沒用。</p>
+</blockquote>
+<p><strong>後來我又用完全不同的方式驗證了一次</strong>：做了一個 GNN（圖神經網路），
+把每個產品變成「它走過的站點所組成的小圖」，讓資訊沿著路線傳遞。
+結果一樣落後樸素的表格模型。<strong>兩條獨立的路，同一個答案。</strong></p>
+<p><strong>最終結論</strong>：圖在這裡的價值是<strong>歸因</strong>（找出 L3_S32），不是<strong>預測</strong>。
+而這反而是工廠真正需要的。</p>
+<h3 id="_9">第二次：網路樞紐是更好的特徵？</h3>
+<p><strong>看起來</strong>：我用腦造影研究的方法（fMRI 功能連結分析）建了一個感測器相關性
+網路，找出「樞紐」感測器（連結最多的那些，例如 s103 有 83 個連結）。
+用這些樞紐當特徵，在 k=20 時分數是 0.070，勝過另一種常見方法「互資訊」的 0.051。</p>
+<p><strong>多做的檢查</strong>：加一組<strong>隨機對照</strong>——隨機抽同樣數量的感測器，跑 10 次看看。</p>
+<p><strong>結果翻盤</strong>：隨機抽的平均是 <strong>0.069 ± 0.024</strong>。也就是說，
+「樞紐選出來的 0.070」跟「隨便亂抽的 0.069」根本沒差別。而且在每一個 k 值，
+兩種「有原理」的方法都落在隨機對照的誤差範圍內。更慘的是——<strong>沒有任何子集
+勝過直接用全部 444 個特徵</strong>。</p>
+<blockquote>
+<p><strong>這就是為什麼科學實驗一定要有對照組。</strong> 沒有那組隨機對照，
+這一節就會寫成「網路樞紐選特徵優於互資訊」，然後就錯了。</p>
+</blockquote>
+<h3 id="r2-0993">第三次：虛擬量測的 R² 是 0.993？</h3>
+<p><strong>看起來</strong>：R² 0.993 幾乎完美。</p>
+<p><strong>多做的檢查</strong>：只看主要那一群資料（排除掉另一群，因為分辨兩群太容易了）。</p>
+<p><strong>結果</strong>：R² 掉到 <strong>0.897</strong>。仍然很好，但這才是誠實的數字。</p>
+<h3 id="_10">第四次：機台越舊，模型應該越不準？</h3>
+<p><strong>看起來</strong>：這是最合理的假設。研磨墊會磨損、修整器會老化，所以模型應該隨著
+機台變舊而失準——這正好可以拿來論證「要定期重新訓練」。</p>
+<p><strong>多做的檢查</strong>：把測試結果按「研磨台使用量」分成四等分，分別看誤差。</p>
+<p><strong>結果完全相反</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>磨損程度</th>
+<th>誤差 (MSE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 最新</td>
+<td>8.93</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>5.27</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>7.43</td>
+</tr>
+<tr>
+<td><strong>Q4 最舊</strong></td>
+<td><strong>3.32</strong> ← 最準</td>
+</tr>
+</tbody>
+</table>
+<p><strong>為什麼？</strong> 因為「使用量」本身就是模型的輸入特徵之一。模型<strong>已經學會了磨損
+的影響</strong>，所以磨損對它來說不是干擾，而是資訊。</p>
+<blockquote>
+<p>這個結果反而更有價值，因為它推翻了原本的假設，並且給出正確的行動建議：
+這個製程的重訓練觸發條件，應該是「出現訓練時沒看過的操作條件」，
+而不是「機台用了多少小時」。</p>
+</blockquote>
+<h3 id="1d-cnn">第五次：1D-CNN 是最好的模型？</h3>
+<p><strong>看起來</strong>：我做了兩條路線的公平對比——一條是「人工設計特徵 + 樹模型」，
+另一條是「深度學習直接讀原始訊號」。1D-CNN 在<strong>驗證集</strong>上的 MSE 是 18.01，
+是<strong>所有模型裡最好的</strong>。</p>
+<p><strong>多做的檢查</strong>：看它在真正的測試集上的表現，並且跑三個不同的隨機種子看穩定度。</p>
+<p><strong>結果徹底翻盤</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>路線</th>
+<th>驗證集 MSE</th>
+<th><strong>測試集 MSE</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XGBoost</strong></td>
+<td>人工特徵</td>
+<td>31.98</td>
+<td><strong>6.24</strong> ← 最好</td>
+</tr>
+<tr>
+<td>RandomForest</td>
+<td>人工特徵</td>
+<td>29.57</td>
+<td>7.64</td>
+</tr>
+<tr>
+<td>BiGRU</td>
+<td>深度學習</td>
+<td>27.63</td>
+<td>14.45</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td>人工特徵</td>
+<td>44.47</td>
+<td>25.17</td>
+</tr>
+<tr>
+<td><strong>1D-CNN</strong></td>
+<td>深度學習</td>
+<td><strong>18.01</strong> ← 驗證最好</td>
+<td><strong>28.59</strong> ← 測試最差</td>
+</tr>
+</tbody>
+</table>
+<p><strong>排名完全顛倒。</strong> 而且 1D-CNN 三個種子的測試 MSE 從 26.7 到 39.8，
+擺盪 <strong>49%</strong>（BiGRU 只有 14.9 到 15.8）。</p>
+<blockquote>
+<p><strong>如果我照驗證集選模型、只跑一個種子，我就會把最差的模型當成最好的交出去。</strong></p>
+</blockquote>
+<p><strong>這件事的教訓</strong>：在只有約 1,600 筆訓練資料的情況下，把軌跡壓縮成 200 個
+有物理意義的描述量，再交給樹模型，比讓神經網路從頭學一遍<strong>穩健得多</strong>
+（好 2.3 倍）。而深度模型在驗證集上「看起來特別好」，恰恰是你最該懷疑的訊號。</p>
+<hr />
+<h2 id="7">7. 這個專案真正想說的一句話</h2>
+<p>三個子專案都在問同一個問題：<strong>我學到的東西，下個月還成立嗎？</strong></p>
+<ul>
+<li><strong>SECOM：不成立。</strong> 標籤和特徵都在漂移，監控機制比選模型重要。</li>
+<li><strong>Bosch：不成立，而且很有迷惑性。</strong> 那個特徵重要度排名第一，卻讓模型變差。</li>
+<li><strong>PHM CMP：成立。</strong> 因為它的退化軸（耗材磨損）本身就是模型的輸入特徵。</li>
+</ul>
+<p>所以整個專案的結論是：</p>
+<blockquote>
+<h3 id="_11"><strong>漂移不是必然發生的。它是「你沒有量測到的那部分製程」發生的事。</strong></h3>
+</blockquote>
+<p>如果你把會變化的東西量出來、餵給模型，它就從「漂移」變成「特徵」。
+如果你沒量，它就會在你背後偷偷讓模型失效。</p>
+<p>而第二條主軸是：<strong>五次第一眼的結論都是錯的，而每一次，翻盤靠的都不是更大的
+模型，而是多做一個檢查</strong>——一個 oracle 門檻、一組隨機對照、一次分群檢視、
+一張分層誤差表、一個真正的測試集。</p>
+<hr />
+<h2 id="8">8. 名詞小辭典</h2>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>一句話解釋</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>晶圓</td>
+<td>wafer</td>
+<td>做晶片用的圓形矽片，一片可切出幾百顆晶片</td>
+</tr>
+<tr>
+<td>良率</td>
+<td>yield</td>
+<td>做出來的東西裡有多少是好的</td>
+</tr>
+<tr>
+<td>準確率</td>
+<td>accuracy</td>
+<td>猜對的比例。在稀有事件上會嚴重誤導，本專案禁用</td>
+</tr>
+<tr>
+<td>偽陰性</td>
+<td>False Negative</td>
+<td>壞的被判成好的（漏抓），代價通常很高</td>
+</tr>
+<tr>
+<td>偽陽性</td>
+<td>False Positive</td>
+<td>好的被判成壞的（誤殺），代價通常較低</td>
+</tr>
+<tr>
+<td>門檻</td>
+<td>threshold</td>
+<td>機率超過多少才判定為「壞」。不該預設 0.5</td>
+</tr>
+<tr>
+<td>資料洩漏</td>
+<td>data leakage</td>
+<td>訓練時偷看到不該看的資訊，導致分數虛高</td>
+</tr>
+<tr>
+<td>時間切分</td>
+<td>temporal split</td>
+<td>用前面的時間訓練、後面的時間測試，模擬真實上線</td>
+</tr>
+<tr>
+<td>分組切分</td>
+<td>group-aware split</td>
+<td>同一個單位的多筆紀錄不能被拆到訓練與測試兩邊</td>
+</tr>
+<tr>
+<td>漂移</td>
+<td>drift</td>
+<td>資料分布隨時間改變，讓模型慢慢失效</td>
+</tr>
+<tr>
+<td>族群穩定度指標</td>
+<td>PSI</td>
+<td>衡量「現在的資料跟訓練時差多少」，&gt;0.25 就該重訓</td>
+</tr>
+<tr>
+<td>統計製程管制</td>
+<td>SPC</td>
+<td>工廠傳統的管制圖方法，像體溫計的正常範圍</td>
+</tr>
+<tr>
+<td>多變量管制圖</td>
+<td>Hotelling T²</td>
+<td>同時看幾百個感測器，算出「整體有多不正常」</td>
+</tr>
+<tr>
+<td>虛擬量測</td>
+<td>Virtual Metrology</td>
+<td>用製程資料推算原本要實際量測的品質指標</td>
+</tr>
+<tr>
+<td>材料移除率</td>
+<td>MRR</td>
+<td>CMP 研磨製程中，晶圓表面被磨掉多少材料</td>
+</tr>
+<tr>
+<td>圖 / 節點 / 邊</td>
+<td>graph / node / edge</td>
+<td>點跟線組成的結構，像捷運路網圖</td>
+</tr>
+<tr>
+<td>度中心性</td>
+<td>degree centrality</td>
+<td>一個節點連了多少條線，用來找「樞紐」</td>
+</tr>
+<tr>
+<td>圖神經網路</td>
+<td>GNN</td>
+<td>讓資訊沿著圖的連線傳遞的神經網路</td>
+</tr>
+<tr>
+<td>PR-AUC</td>
+<td>—</td>
+<td>稀有事件下衡量排序能力的指標，取代 ROC-AUC</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td>Matthews correlation coefficient</td>
+<td>Bosch 比賽的官方指標，需要先定門檻</td>
+</tr>
+<tr>
+<td>前 20% 攔截率</td>
+<td>capture@20%</td>
+<td>只檢查最可疑的 20%，能抓到幾成不良品</td>
+</tr>
+<tr>
+<td>均方誤差</td>
+<td>MSE</td>
+<td>迴歸問題的誤差指標，PHM 比賽的官方指標</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>想深入看程式與嚴謹論述：<a href="#overview">主文件</a>｜
+<a href="#talking-points">面試問答</a>｜
+<a href="https://jamesleecy.github.io/semiconductor-quality-ml/slides/interview_deck.html">線上簡報</a></em></p></section><section class="page" id="talking-points"><h1 id="interview-talking-points">Interview talking points</h1>
 <p>Every number here is reproducible from the scripts in this repo. Where a
 result is negative or weaker than hoped, it is stated as such — the reasoning
 is the deliverable, not the score.</p>
