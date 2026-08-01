@@ -81,6 +81,19 @@ hr { border:none; border-top:1px solid var(--line); margin:2.2em 0; }
 """
 
 
+def github_slugify(value: str, separator: str) -> str:
+    """Heading ids that match GitHub's own anchors.
+
+    python-markdown's default slugify strips non-ASCII, so Chinese headings
+    collapse to "1", "2", "3" — meaningless, and they do not match the
+    table-of-contents links that work when the same file is read on GitHub.
+    This keeps Unicode word characters so both renderings agree.
+    """
+    value = value.strip().lower()
+    value = re.sub(r"[^\w\s-]", "", value, flags=re.UNICODE)
+    return re.sub(r"\s+", separator, value).strip(separator)
+
+
 def rewrite_paths(body: str, source: Path) -> str:
     """Make relative links and images resolve from reports/."""
     rel = source.parent.relative_to(ROOT)
@@ -102,7 +115,9 @@ def rewrite_paths(body: str, source: Path) -> str:
 
 def main():
     REPORTS.mkdir(exist_ok=True)
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list"])
+    md = markdown.Markdown(
+        extensions=["tables", "fenced_code", "toc", "attr_list"],
+        extension_configs={"toc": {"slugify": github_slugify}})
 
     sections, nav = [], []
     for slug, title, path in PAGES:
