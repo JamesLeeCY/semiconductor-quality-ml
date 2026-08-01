@@ -1725,8 +1725,16 @@ function show(slug, anchor) {
   scrollTo(0, 0);
 }
 function route() {
-  const [slug, anchor] = decodeURIComponent(location.hash.slice(1)).split('::');
-  show(slug || pages[0].id, anchor);
+  const raw = decodeURIComponent(location.hash.slice(1));
+  if (!raw) { show(pages[0].id); return; }
+  const [slug, anchor] = raw.split('::');
+  if (pages.some(p => p.id === slug)) { show(slug, anchor); return; }
+  // Not a page id — it is an in-page anchor, e.g. a table-of-contents link
+  // inside a document. Stay on the current page and scroll to it.
+  const current = pages.find(p => p.classList.contains('on')) || pages[0];
+  if (!current.classList.contains('on')) show(current.id);
+  const el = current.querySelector('[id="' + raw.replace(/"/g, '\\"') + '"]');
+  if (el) el.scrollIntoView();
 }
 addEventListener('hashchange', route);
 route();
