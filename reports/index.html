@@ -56,7 +56,7 @@ hr { border:none; border-top:1px solid var(--line); margin:2.2em 0; }
 }
 </style></head><body>
 <div id="wrap">
-<nav><h2>Report</h2><a href="#overview" data-slug="overview">Overview</a><a class="sub" href="#overview::the-finding-that-ties-the-three-together">The finding that ties the three together</a><a class="sub" href="#overview::the-second-thread-four-times-the-obvious-reading-was-wrong">The second thread: four times the obvious reading was wrong</a><a class="sub" href="#overview::reading-order">Reading order</a><a class="sub" href="#overview::layout">Layout</a><a class="sub" href="#overview::status">Status</a><a class="sub" href="#overview::setup">Setup</a><a class="sub" href="#overview::data-and-licence">Data and licence</a><a href="#explainer" data-slug="explainer">白話技術文件 (zh-TW)</a><a class="sub" href="#explainer::目錄">目錄</a><a class="sub" href="#explainer::1-先講一個故事">1. 先講一個故事</a><a class="sub" href="#explainer::2-背景晶片是怎麼做出來的良率又是什麼">2. 背景：晶片是怎麼做出來的，「良率」又是什麼</a><a class="sub" href="#explainer::3-三份資料三種不同的形狀">3. 三份資料，三種不同的「形狀」</a><a class="sub" href="#explainer::4-八個核心觀念每個都有比喻">4. 八個核心觀念（每個都有比喻）</a><a class="sub" href="#explainer::5-三個子專案的故事">5. 三個子專案的故事</a><a class="sub" href="#explainer::6-最精彩的部分五次看起來對其實錯">6. 最精彩的部分：五次「看起來對，其實錯」</a><a class="sub" href="#explainer::7-這個專案真正想說的一句話">7. 這個專案真正想說的一句話</a><a class="sub" href="#explainer::8-名詞小辭典">8. 名詞小辭典</a><a href="#talking-points" data-slug="talking-points">Talking points</a><a class="sub" href="#talking-points::the-one-minute-version">The one-minute version</a><a class="sub" href="#talking-points::q-what-is-the-single-result-you-are-proudest-of">Q: What is the single result you are proudest of?</a><a class="sub" href="#talking-points::q-why-not-accuracy">Q: Why not accuracy?</a><a class="sub" href="#talking-points::q-why-temporal-splits-everywhere">Q: Why temporal splits everywhere?</a><a class="sub" href="#talking-points::q-how-do-you-know-your-good-result-isnt-leakage">Q: How do you know your good result isn't leakage?</a><a class="sub" href="#talking-points::per-project">Per project</a><a class="sub" href="#talking-points::q-what-would-you-do-differently-with-more-time">Q: What would you do differently with more time?</a><a class="sub" href="#talking-points::q-where-does-the-fmri-background-actually-come-in">Q: Where does the fMRI background actually come in?</a><a href="#secom" data-slug="secom">L1 · SECOM</a><a class="sub" href="#secom::business-problem">Business problem</a><a class="sub" href="#secom::what-was-done">What was done</a><a class="sub" href="#secom::results-test-period-oct-2008">Results (test period, Oct 2008)</a><a class="sub" href="#secom::the-honest-headline-drift-dominates">The honest headline: drift dominates</a><a class="sub" href="#secom::decision-guidance-explainability-actionability">Decision guidance (explainability → actionability)</a><a class="sub" href="#secom::why-these-metrics">Why these metrics</a><a class="sub" href="#secom::sensor-correlation-network-m4-and-why-it-changes-nothing">Sensor correlation network (M4) — and why it changes nothing</a><a href="#phm" data-slug="phm">L2 · PHM CMP</a><a class="sub" href="#phm::business-problem">Business problem</a><a class="sub" href="#phm::result">Result</a><a class="sub" href="#phm::recovering-the-withheld-labels">Recovering the withheld labels</a><a class="sub" href="#phm::method">Method</a><a class="sub" href="#phm::tool-ageing-the-hypothesis-is-not-supported-and-that-is-reported">Tool ageing: the hypothesis is not supported, and that is reported</a><a class="sub" href="#phm::reproducing">Reproducing</a><a class="sub" href="#phm::traps-avoided">Traps avoided</a><a class="sub" href="#phm::hand-crafted-features-vs-learned-representations-m4">Hand-crafted features vs learned representations (M4)</a><a href="#bosch" data-slug="bosch">L3 · Bosch</a><a class="sub" href="#bosch::business-problem">Business problem</a><a class="sub" href="#bosch::the-graph-is-reconstructed-not-given">The graph is reconstructed, not given</a><a class="sub" href="#bosch::result-1-attribution-works-and-it-points-at-one-station">Result 1 — attribution works, and it points at one station</a><a class="sub" href="#bosch::the-spc-baseline-and-why-it-cannot-work-on-a-multi-route-plant">The SPC baseline, and why it cannot work on a multi-route plant</a><a class="sub" href="#bosch::result-2-the-graph-features-do-not-improve-prediction-and-that-is-the-interesting-part">Result 2 — the graph features do not improve prediction, and that is the interesting part</a><a class="sub" href="#bosch::deliberately-not-done-the-magic-features">Deliberately not done: the "magic features"</a><a class="sub" href="#bosch::reproducing">Reproducing</a><a class="sub" href="#bosch::traps-avoided">Traps avoided</a></nav>
+<nav><h2>Report</h2><a href="#overview" data-slug="overview">Overview</a><a class="sub" href="#overview::the-finding-that-ties-the-three-together">The finding that ties the three together</a><a class="sub" href="#overview::the-second-thread-six-times-the-obvious-reading-was-wrong">The second thread: six times the obvious reading was wrong</a><a class="sub" href="#overview::reading-order">Reading order</a><a class="sub" href="#overview::layout">Layout</a><a class="sub" href="#overview::status">Status</a><a class="sub" href="#overview::setup">Setup</a><a class="sub" href="#overview::data-and-licence">Data and licence</a><a href="#industry" data-slug="industry">產業技術報告 (zh-TW)</a><a class="sub" href="#industry::摘要">摘要</a><a class="sub" href="#industry::1-方法論框架">1. 方法論框架</a><a class="sub" href="#industry::2-l2-cmp-虛擬量測產業價值最高">2. L2 — CMP 虛擬量測（產業價值最高）</a><a class="sub" href="#industry::3-l3-bosch-製程流程圖歸因">3. L3 — Bosch 製程流程圖歸因</a><a class="sub" href="#industry::4-l1-secom-不平衡分類與重訓練政策">4. L1 — SECOM 不平衡分類與重訓練政策</a><a class="sub" href="#industry::5-部署考量">5. 部署考量</a><a class="sub" href="#industry::6-誠實的限制">6. 誠實的限制</a><a class="sub" href="#industry::7-方法論上的核心主張">7. 方法論上的核心主張</a><a href="#explainer" data-slug="explainer">白話技術文件 (zh-TW)</a><a class="sub" href="#explainer::目錄">目錄</a><a class="sub" href="#explainer::1-先講一個故事">1. 先講一個故事</a><a class="sub" href="#explainer::2-背景晶片是怎麼做出來的良率又是什麼">2. 背景：晶片是怎麼做出來的，「良率」又是什麼</a><a class="sub" href="#explainer::3-三份資料三種不同的形狀">3. 三份資料，三種不同的「形狀」</a><a class="sub" href="#explainer::4-八個核心觀念每個都有比喻">4. 八個核心觀念（每個都有比喻）</a><a class="sub" href="#explainer::5-三個子專案的故事">5. 三個子專案的故事</a><a class="sub" href="#explainer::6-最精彩的部分六次看起來對其實錯">6. 最精彩的部分：六次「看起來對，其實錯」</a><a class="sub" href="#explainer::7-這個專案真正想說的一句話">7. 這個專案真正想說的一句話</a><a class="sub" href="#explainer::8-名詞小辭典">8. 名詞小辭典</a><a href="#talking-points" data-slug="talking-points">Talking points</a><a class="sub" href="#talking-points::the-one-minute-version">The one-minute version</a><a class="sub" href="#talking-points::q-what-is-the-single-result-you-are-proudest-of">Q: What is the single result you are proudest of?</a><a class="sub" href="#talking-points::q-has-your-own-analysis-ever-proven-you-wrong">Q: Has your own analysis ever proven you wrong?</a><a class="sub" href="#talking-points::q-why-not-accuracy">Q: Why not accuracy?</a><a class="sub" href="#talking-points::q-why-temporal-splits-everywhere">Q: Why temporal splits everywhere?</a><a class="sub" href="#talking-points::q-how-do-you-know-your-good-result-isnt-leakage">Q: How do you know your good result isn't leakage?</a><a class="sub" href="#talking-points::per-project">Per project</a><a class="sub" href="#talking-points::q-what-would-you-do-differently-with-more-time">Q: What would you do differently with more time?</a><a class="sub" href="#talking-points::q-where-does-the-fmri-background-actually-come-in">Q: Where does the fMRI background actually come in?</a><a href="#secom" data-slug="secom">L1 · SECOM</a><a class="sub" href="#secom::business-problem">Business problem</a><a class="sub" href="#secom::what-was-done">What was done</a><a class="sub" href="#secom::results-test-period-oct-2008">Results (test period, Oct 2008)</a><a class="sub" href="#secom::the-honest-headline-drift-dominates">The honest headline: drift dominates</a><a class="sub" href="#secom::does-retraining-actually-help-measured-not-assumed">Does retraining actually help? Measured, not assumed</a><a class="sub" href="#secom::decision-guidance-explainability-actionability">Decision guidance (explainability → actionability)</a><a class="sub" href="#secom::why-these-metrics">Why these metrics</a><a class="sub" href="#secom::sensor-correlation-network-m4-and-why-it-changes-nothing">Sensor correlation network (M4) — and why it changes nothing</a><a href="#phm" data-slug="phm">L2 · PHM CMP</a><a class="sub" href="#phm::business-problem">Business problem</a><a class="sub" href="#phm::result">Result</a><a class="sub" href="#phm::recovering-the-withheld-labels">Recovering the withheld labels</a><a class="sub" href="#phm::method">Method</a><a class="sub" href="#phm::tool-ageing-the-hypothesis-is-not-supported-and-that-is-reported">Tool ageing: the hypothesis is not supported, and that is reported</a><a class="sub" href="#phm::reproducing">Reproducing</a><a class="sub" href="#phm::traps-avoided">Traps avoided</a><a class="sub" href="#phm::hand-crafted-features-vs-learned-representations-m4">Hand-crafted features vs learned representations (M4)</a><a href="#bosch" data-slug="bosch">L3 · Bosch</a><a class="sub" href="#bosch::business-problem">Business problem</a><a class="sub" href="#bosch::the-graph-is-reconstructed-not-given">The graph is reconstructed, not given</a><a class="sub" href="#bosch::result-1-attribution-works-and-it-points-at-one-station">Result 1 — attribution works, and it points at one station</a><a class="sub" href="#bosch::the-spc-baseline-and-why-it-cannot-work-on-a-multi-route-plant">The SPC baseline, and why it cannot work on a multi-route plant</a><a class="sub" href="#bosch::result-2-the-graph-features-do-not-improve-prediction-and-that-is-the-interesting-part">Result 2 — the graph features do not improve prediction, and that is the interesting part</a><a class="sub" href="#bosch::deliberately-not-done-the-magic-features">Deliberately not done: the "magic features"</a><a class="sub" href="#bosch::reproducing">Reproducing</a><a class="sub" href="#bosch::traps-avoided">Traps avoided</a></nav>
 <main><section class="page" id="overview"><h1 id="semiconductor-quality-ml-structure-driven-method-selection">Semiconductor Quality ML — Structure-Driven Method Selection</h1>
 <p>Three public manufacturing datasets, three data structures, three deliberately
 different strategies. The claim this portfolio makes: <strong>method choice should
@@ -99,7 +99,10 @@ follow data structure</strong>, not fashion.</p>
 <p>All three ask the same question in the end — <em>does what I learned still hold
 next month?</em> — and they answer it differently, which is the actual thesis:</p>
 <ul>
-<li><strong>SECOM</strong>: no. Both the labels and the features move; monitoring beats model choice.</li>
+<li><strong>SECOM</strong>: no. Both the labels and the features move. But a walk-forward
+  deployment simulation shows <strong>no retraining policy beats leaving the model
+  frozen</strong> — and says why: 41 failures across 8 windows cannot resolve four
+  policies. Detecting drift is not the same as being able to fix it.</li>
 <li><strong>Bosch</strong>: no, and seductively so. A path's historical fail rate ranks first
   by feature importance and still degrades out-of-time ranking (Spearman ρ =
   0.09 between train and test windows).</li>
@@ -109,7 +112,8 @@ next month?</em> — and they answer it differently, which is the actual thesis:
 </ul>
 <p>Drift is not automatic. It is what happens to the part of the process you
 did not measure.</p>
-<h2 id="the-second-thread-four-times-the-obvious-reading-was-wrong">The second thread: four times the obvious reading was wrong</h2>
+<h2 id="the-second-thread-six-times-the-obvious-reading-was-wrong">The second thread: six times the obvious reading was wrong</h2>
+<p>Including, at the bottom of the table, this repo's own headline claim.</p>
 <p>Each sub-project has a place where the numbers said one thing and a single
 extra diagnostic said another. Those diagnostics are the actual work.</p>
 <table>
@@ -146,6 +150,16 @@ extra diagnostic said another. Those diagnostics are the actual work.</p>
 <td><strong>Held-out test</strong> + seed spread</td>
 <td>Worst test MSE of any non-baseline model; 49% swing across seeds</td>
 </tr>
+<tr>
+<td>Sliding-window retraining is 41% worse than frozen (pooled PR-AUC)</td>
+<td><strong>Paired per-window Wilcoxon</strong></td>
+<td>One window with 5 failures carries 75% of that gap; window-by-window it is 3–4, p = 0.47. Nothing is significant</td>
+</tr>
+<tr>
+<td>Retraining under drift will recover performance — this repo's own original claim</td>
+<td><strong>Walk-forward simulation of four policies</strong></td>
+<td>It does not, measurably. The dataset cannot resolve the question, and saying so beats picking the flattering number</td>
+</tr>
 </tbody>
 </table>
 <h2 id="reading-order">Reading order</h2>
@@ -171,8 +185,12 @@ extra diagnostic said another. Those diagnostics are the actual work.</p>
 <td>interview index, every claim traced to a script</td>
 </tr>
 <tr>
+<td><a href="#industry">產業技術報告</a></td>
+<td>technical report in Traditional Chinese for process/yield engineers and manufacturing DS teams — results, deployment considerations and limitations</td>
+</tr>
+<tr>
 <td><a href="#explainer">白話技術文件</a></td>
-<td>plain-language explainer in Traditional Chinese — the whole project explained with everyday analogies, no prior ML knowledge assumed</td>
+<td>plain-language explainer in Traditional Chinese — everyday analogies, no prior ML knowledge assumed</td>
 </tr>
 </tbody>
 </table>
@@ -250,7 +268,598 @@ terms — including Kaggle's competition rules, which require accepting them
 before the Bosch data can be downloaded.</p>
 <p><em>Method-transfer note: the network analyses (sensor correlation networks,
 station-graph centrality) transfer directly from fMRI functional-connectivity
-/ degree-centrality work — same math, different domain.</em></p></section><section class="page" id="explainer"><h1 id="這個專案在做什麼-高中生也能讀懂的版本">這個專案在做什麼？—— 高中生也能讀懂的版本</h1>
+/ degree-centrality work — same math, different domain.</em></p></section><section class="page" id="industry"><h1 id="半導體製造異常偵測與良率預測-技術報告">半導體製造異常偵測與良率預測 — 技術報告</h1>
+<p><strong>作者</strong>：李俊毅 (Chun-Yi Lee)
+<strong>對象</strong>：製程／良率工程師、製造資料科學團隊、智慧製造技術主管
+<strong>程式與完整結果</strong>：https://github.com/JamesLeeCY/semiconductor-quality-ml</p>
+<blockquote>
+<p>本報告假設讀者熟悉晶圓製造、SPC 與良率管理。若需入門版本，
+請看 <a href="#explainer">白話技術文件</a>。</p>
+</blockquote>
+<hr />
+<h2 id="摘要">摘要</h2>
+<p>本專案以三份公開製造資料，各自對應一種<strong>資料結構層次</strong>，驗證「依資料結構
+選方法」的判斷，而非以單一演算法套用三次。三個案例分別得到可行動的結論：</p>
+<table>
+<thead>
+<tr>
+<th>層次</th>
+<th>資料</th>
+<th>任務</th>
+<th>關鍵結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 靜態</td>
+<td>SECOM</td>
+<td>不平衡分類</td>
+<td>漂移主導；<strong>四種重訓策略皆未勝過凍結模型</strong>，且資料量不足以分辨</td>
+</tr>
+<tr>
+<td>L2 時序</td>
+<td>PHM 2016 CMP</td>
+<td>虛擬量測迴歸</td>
+<td><strong>官方測試集 MAE 1.82（≈2%）</strong>，具備取代日常實體量測的精度</td>
+</tr>
+<tr>
+<td>L3 圖</td>
+<td>Bosch</td>
+<td>流程圖歸因</td>
+<td><strong>L3_S32 站不良率為整體 7.8 倍</strong>；圖的價值在歸因而非預測</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三個案例共同指向一個結論</strong>：</p>
+<blockquote>
+<p><strong>漂移不是必然發生的，它是「未被量測的那部分製程」所產生的結果。</strong>
+CMP 案例中，耗材使用量是模型輸入之一，模型因此學會了磨損效應而非被其
+侵蝕；SECOM 與 Bosch 的退化軸未被量測，兩者皆在時間外推上失效。</p>
+</blockquote>
+<p>對產線的直接意涵：<strong>與其追求更複雜的模型，不如先確認退化軸是否已被感測器
+涵蓋並納入特徵。</strong></p>
+<hr />
+<h2 id="1-方法論框架">1. 方法論框架</h2>
+<p>三個案例共用同一套規範，這部分比模型選擇更決定結果可信度。</p>
+<h3 id="11-防資料洩漏三條紅線">1.1 防資料洩漏（三條紅線）</h3>
+<table>
+<thead>
+<tr>
+<th>紅線</th>
+<th>具體作法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不得隨機切分</td>
+<td>三份資料皆有時間戳且皆存在漂移，一律採時間切分</td>
+</tr>
+<tr>
+<td>不得跨單位切分</td>
+<td>CMP 以 wafer 為分組單位，同片晶圓的 stage A/B 不得分屬訓練與測試（程式中以 <code>assert</code> 驗證）</td>
+</tr>
+<tr>
+<td>統計量不得偷看</td>
+<td>補值中位數、標準化參數、目標編碼一律僅由訓練視窗計算</td>
+</tr>
+</tbody>
+</table>
+<p>實務上的落差可量化：文獻中 SECOM 的高分多半來自隨機切分，
+<strong>該落差本身即為洩漏幅度</strong>。本專案在誠實切分下的成績明顯較低，這是預期內的。</p>
+<h3 id="12-指標選擇">1.2 指標選擇</h3>
+<p><strong>全專案禁用 Accuracy</strong>。SECOM 不良率 6.6%、Bosch 0.58%，全判良品即可得到
+93.4% 與 99.4%。採用的指標與其產業意義：</p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>產業意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR-AUC</td>
+<td>稀有事件下的排序能力（取代易被大量負例灌水的 ROC-AUC）</td>
+</tr>
+<tr>
+<td><strong>capture@20%</strong></td>
+<td><strong>每班僅能複檢 20% 產品時，可攔截多少比例的不良</strong> — 最貼近產能限制</td>
+</tr>
+<tr>
+<td>預期成本</td>
+<td>以成本矩陣把混淆矩陣換算成金額，使門檻成為商業決策</td>
+</tr>
+<tr>
+<td>MCC</td>
+<td>Bosch 競賽官方指標，需先定門檻</td>
+</tr>
+<tr>
+<td>MSE</td>
+<td>PHM 競賽官方指標</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-成本不對稱與門檻決策">1.3 成本不對稱與門檻決策</h3>
+<p>漏檢（不良流出）與誤殺（良品複檢）的代價差距，SECOM 設 100:1、Bosch 設
+50:1。<strong>所有分類門檻由預期成本曲線推導，並在訓練期內部的驗證視窗選定後
+凍結</strong>，不使用 0.5 預設值。</p>
+<p>SECOM 的成本最佳門檻落在 <strong>0.01–0.21</strong>，與 0.5 相距甚遠；直接採用預設值會
+使成本數倍上升。</p>
+<h3 id="14-spc-基準線先行">1.4 SPC 基準線先行</h3>
+<p>任何 ML 模型上場前先建立 SPC 基準，理由是現場工程師的第一反應必然是
+「用管制圖不就好了」。必須先量化管制圖的極限。</p>
+<hr />
+<h2 id="2-l2-cmp-虛擬量測產業價值最高">2. L2 — CMP 虛擬量測（產業價值最高）</h2>
+<h3 id="21-問題與價值">2.1 問題與價值</h3>
+<p>CMP 的材料移除率（MRR）量測慢、佔用量測產能，且結果在製程完成後才取得。
+若能由製程中感測器軌跡即時推估 MRR，可<strong>釋放量測產能並提前攔截異常研磨</strong>。</p>
+<h3 id="22-資料與方法">2.2 資料與方法</h3>
+<ul>
+<li>1,981 次研磨、672,744 筆軌跡列、19 個具物理意義的製程訊號
+  （研磨壓力、漿料流量、晶圓／研磨台／修整器轉速、耗材使用量等）</li>
+<li>每次研磨壓縮為 <strong>208 個長度不變特徵</strong>：時域（水準、離散、極值、趨勢斜率、
+  偏態、峰度、端點）與頻域（頻譜重心、低頻能量占比、頻譜熵）</li>
+<li>切分：以 wafer 分組 + 時間排序</li>
+</ul>
+<h3 id="23-結果官方競賽測試集424-次研磨">2.3 結果（官方競賽測試集，424 次研磨）</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>測試 MSE</th>
+<th>MAE</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全體平均（基準）</td>
+<td>846.4</td>
+<td>21.7</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td>25.17</td>
+<td>3.67</td>
+<td>0.970</td>
+</tr>
+<tr>
+<td>RandomForest</td>
+<td>7.64</td>
+<td>1.94</td>
+<td>0.991</td>
+</tr>
+<tr>
+<td><strong>XGBoost</strong></td>
+<td><strong>6.24</strong></td>
+<td><strong>1.82</strong></td>
+<td><strong>0.993</strong></td>
+</tr>
+<tr>
+<td>BiGRU（3 種子集成）</td>
+<td>14.45</td>
+<td>2.80</td>
+<td>0.983</td>
+</tr>
+<tr>
+<td>1D-CNN（3 種子集成）</td>
+<td>28.59</td>
+<td>3.23</td>
+<td>0.966</td>
+</tr>
+</tbody>
+</table>
+<p>MRR 實際範圍 57–160，<strong>MAE 1.82 約為 2% 誤差</strong>。</p>
+<blockquote>
+<p><strong>關於評估基準的說明</strong>：本競賽於 2016 年結束後未公開測試集答案，官方檔案
+中該欄位皆為 <code>?</code>。本專案自 Internet Archive 取回軌跡資料，並自另一來源
+取得測試集真值（424 筆 <code>(WAFER_ID, STAGE)</code> 鍵值與官方測試集 100% 吻合），
+因此上述成績為<strong>在真正的競賽測試集上評分</strong>，非自訂 holdout。</p>
+</blockquote>
+<h3 id="24-兩個必須誠實揭露的限制">2.4 兩個必須誠實揭露的限制</h3>
+<p><strong>其一，R² 被雙峰分布灌水。</strong> MRR 明顯分為約 75 與約 150 兩群，區分兩群本身
+容易。<strong>僅計算主群（MRR &lt; 120，佔 351/424）時 R² 為 0.897、MAE 1.93</strong>，
+此為反映實際量測精度的數值。</p>
+<p><strong>其二，手工特徵顯著優於深度序列模型。</strong> 在 n≈1,600 的訓練量下，XGBoost
+（6.24）優於 BiGRU（14.45）達 2.3 倍。更值得注意的是：<strong>1D-CNN 的驗證集
+MSE 為全體最佳（18.01），測試集 MSE 卻為所有非基準模型中最差（28.59）</strong>，
+排序完全顛倒，三個種子間離散度達 49%。</p>
+<blockquote>
+<p><strong>實務啟示</strong>：在千級樣本量下以驗證集挑選深度模型並回報單一種子結果，
+極可能交出最差的模型。本專案兩種架構皆採三種子集成並回報離散度。</p>
+</blockquote>
+<h3 id="25-機台老化分析與預期相反">2.5 機台老化分析：與預期相反</h3>
+<p>依研磨台使用量四分位分層檢視誤差：</p>
+<table>
+<thead>
+<tr>
+<th>磨損程度</th>
+<th>n</th>
+<th>MSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 最新</td>
+<td>106</td>
+<td>8.93</td>
+<td>2.16</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>106</td>
+<td>5.27</td>
+<td>1.79</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>106</td>
+<td>7.43</td>
+<td>1.90</td>
+</tr>
+<tr>
+<td><strong>Q4 最舊</strong></td>
+<td>106</td>
+<td><strong>3.32</strong></td>
+<td><strong>1.44</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>誤差未隨磨損上升，最磨損分位反而最準。</strong> 原因是耗材使用量本身即為模型
+輸入特徵，模型已學會磨損效應。</p>
+<blockquote>
+<p><strong>對重訓練政策的意涵</strong>：此製程的重訓練觸發條件應設定為
+<strong>「出現訓練範圍外的操作條件」（新配方、使用量超出已觀測區間）</strong>，
+而非「累積運轉時數」。</p>
+</blockquote>
+<hr />
+<h2 id="3-l3-bosch-製程流程圖歸因">3. L3 — Bosch 製程流程圖歸因</h2>
+<blockquote>
+<p><strong>框架說明</strong>：Bosch 為汽車零件產線，非半導體。採用原因是其欄位命名完整
+編碼了產線結構，為唯一可示範流程圖方法的公開資料。晶圓廠 process flow
+結構同構，方法可直接遷移。</p>
+</blockquote>
+<h3 id="31-流程圖重建">3.1 流程圖重建</h3>
+<p>資料本身未提供站點連接關係。結構來自兩處：</p>
+<ol>
+<li><strong>欄位命名</strong>：<code>L3_S36_F3939</code> → 產線 3、站點 36、特徵 3939</li>
+<li><strong>時間戳欄位</strong>：產品通過各站的先後順序即為有向邊</li>
+</ol>
+<p>由 118 萬筆產品重建出 <strong>52 個站點、243 條轉移、7,927 條生產路徑</strong>，
+每件產品中位數通過 13 站。</p>
+<h3 id="32-歸因結果可直接行動">3.2 歸因結果（可直接行動）</h3>
+<table>
+<thead>
+<tr>
+<th>發現</th>
+<th>數值</th>
+<th>建議行動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L3_S32 站異常</strong></td>
+<td>不良率 <strong>4.51%</strong>，為整體 0.58% 的 <strong>7.8 倍</strong>，涵蓋 24,543 件</td>
+<td>優先派工程師稽核該站；其餘 51 站無一超過 1.5 倍</td>
+</tr>
+<tr>
+<td><strong>路由政策風險</strong></td>
+<td>跳過 L2 檢查站的路線（L1_S24 → L3_S29）不良率 <strong>1.28%</strong>，為經過 L2_S26 之相同路線 0.67% 的約 2 倍</td>
+<td>檢視允許跳站的排程規則</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-spc-在多路徑產線的結構性失效">3.3 SPC 在多路徑產線的結構性失效</h3>
+<p>Hotelling T² 假設<strong>所有單位以相同方式被量測</strong>。7,927 條路徑意味著多數量測
+欄位對多數產品為空值——這是「未經過該站」的路由資訊，而非量測缺失。</p>
+<table>
+<thead>
+<tr>
+<th>基準</th>
+<th>召回率@UCL</th>
+<th>誤報率</th>
+<th>PR-AUC</th>
+<th>相對隨機</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T²（全體，中位數補值）</td>
+<td>46.1%</td>
+<td><strong>35.9%</strong></td>
+<td>0.0047</td>
+<td>1.2×</td>
+</tr>
+<tr>
+<td>T²（限縮於最大路徑家族）</td>
+<td>6.5%</td>
+<td>5.2%</td>
+<td>0.0051</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>—</td>
+<td>—</td>
+<td><strong>0.0244</strong></td>
+<td><strong>6.2×</strong></td>
+</tr>
+</tbody>
+</table>
+<p>天真補值下的 46% 召回率為假象——代價是<strong>對超過三分之一的良品發出警報</strong>，
+且排序能力僅為隨機的 1.2 倍。</p>
+<blockquote>
+<p><strong>結論</strong>：SPC 在此的失效是<strong>結構性而非統計性</strong>——這座工廠沒有「一個製程」
+可供管制，而是 7,927 個。這正是必須顯式建模路由的理由。</p>
+</blockquote>
+<h3 id="34-圖特徵未改善預測兩種方式驗證">3.4 圖特徵未改善預測（兩種方式驗證）</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>MCC@驗證門檻</th>
+<th>MCC@oracle</th>
+<th>PR-AUC</th>
+<th>capture@20%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A：站點聚合</td>
+<td>0.069</td>
+<td><strong>0.112</strong></td>
+<td><strong>0.0244</strong></td>
+<td><strong>0.287</strong></td>
+</tr>
+<tr>
+<td>B：+ 路徑與圖特徵</td>
+<td><strong>0.099</strong></td>
+<td>0.102</td>
+<td>0.0180</td>
+<td>0.272</td>
+</tr>
+<tr>
+<td>C：GNN 路由子圖</td>
+<td>0.062</td>
+<td>0.095</td>
+<td>0.0183</td>
+<td>0.260</td>
+</tr>
+</tbody>
+</table>
+<p>僅看第一欄會誤判圖特徵帶來 43% 提升。<strong>MCC 依賴門檻</strong>；在 oracle 門檻下
+模型 A 反而領先，且所有不依賴門檻的指標一致偏好 A。</p>
+<p><strong>原因</strong>：路徑家族的歷史不良率<strong>無法外推至未來</strong>——訓練期與測試期的不良率
+相關性為 Pearson 0.23、<strong>Spearman 0.09（p = 0.36，不顯著）</strong>，同期整體不良率
+由 0.66% 降至 0.40%。該編碼記住的是一個<strong>當期水位</strong>而非路徑的固有屬性。</p>
+<p>以 GNN 從完全不同的角度注入相同結構，結論一致。</p>
+<blockquote>
+<p><strong>實務意涵</strong>：<strong>製程圖應作為歸因工具而非特徵生成器。</strong>
+而這正是產線真正需要的能力。</p>
+</blockquote>
+<hr />
+<h2 id="4-l1-secom-不平衡分類與重訓練政策">4. L1 — SECOM 不平衡分類與重訓練政策</h2>
+<h3 id="41-漂移的量化">4.1 漂移的量化</h3>
+<ul>
+<li><strong>標籤漂移</strong>：週不良率由 7 月底 <strong>23%</strong> 降至 10 月 <strong>1–5%</strong>（典型良率爬坡）</li>
+<li><strong>特徵漂移</strong>：測試期三個時段中，各有 <strong>55–66% 的感測器</strong> PSI 超過 0.25 行動線</li>
+</ul>
+<h3 id="42-模型結果測試期-470-片隨機基準-pr-auc-0055">4.2 模型結果（測試期 470 片，隨機基準 PR-AUC 0.055）</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>PR-AUC</th>
+<th>召回率</th>
+<th>誤殺率</th>
+<th>capture@20%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPC Hotelling T²</td>
+<td>0.060</td>
+<td>7.7%</td>
+<td>11.5%</td>
+<td>0.192</td>
+</tr>
+<tr>
+<td>Logistic L1</td>
+<td><strong>0.085</strong></td>
+<td>42.3%</td>
+<td>34.5%</td>
+<td>0.192</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>0.072</td>
+<td>38.5%</td>
+<td>36.9%</td>
+<td><strong>0.269</strong></td>
+</tr>
+</tbody>
+</table>
+<p>SPC 僅攔截 7.7% 不良（誤報 11.5%），顯示此處的不良<strong>並非全域多變量離群</strong>，
+此即採用監督式學習的理由。</p>
+<h3 id="43-重訓練政策模擬-本專案原始主張被自身實驗否證">4.3 重訓練政策模擬 — 本專案原始主張被自身實驗否證</h3>
+<p>本子專案原本主張「漂移下監控與重訓練比模型選擇更重要」。該主張已被實測。</p>
+<p><strong>實驗設計</strong>：以前 600 片訓練，其後 967 片切為 8 個評估視窗，四種政策在
+相同視窗比較。每次重訓皆重做全套前處理、模型與門檻。</p>
+<table>
+<thead>
+<tr>
+<th>政策</th>
+<th>PR-AUC</th>
+<th>capture@20%</th>
+<th>重訓次數</th>
+<th>訓練集失效數</th>
+<th><strong>配對檢定 p</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>凍結</strong></td>
+<td><strong>0.093</strong></td>
+<td>0.346</td>
+<td>0</td>
+<td>63 / 600</td>
+<td>—</td>
+</tr>
+<tr>
+<td>觸發式（PSI）</td>
+<td>0.088</td>
+<td>0.337</td>
+<td>7</td>
+<td>79 / 1023</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>擴張視窗</td>
+<td>0.088</td>
+<td>0.337</td>
+<td>8</td>
+<td>79 / 1023</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>滑動視窗</td>
+<td>0.054</td>
+<td>0.224</td>
+<td>8</td>
+<td>33 / 600</td>
+<td>0.47</td>
+</tr>
+</tbody>
+</table>
+<p><strong>無任何政策勝過凍結模型。</strong></p>
+<p>滑動視窗的 −41% 落差<strong>不構成發現</strong>：單一視窗（含 5 個失效樣本）即佔該落差
+的 <strong>75%</strong>。改以逐視窗配對比較（Wilcoxon，獨立單位為視窗），滑動視窗為
+3 勝 4 敗、<strong>p = 0.47</strong>；擴張與觸發為 2 勝 5 敗、<strong>p = 0.30</strong>。<strong>皆不顯著。</strong></p>
+<p><strong>誠實結論：此資料集無法回答重訓練問題。</strong> 部署期僅 41 個失效樣本分散於
+8 個視窗，不足以分辨四種政策。</p>
+<p><strong>但實驗確立了兩件事：</strong></p>
+<ol>
+<li><strong>PSI 觸發器在 8 個視窗中響應 7 次。</strong> 在 10% 行動門檻下，「偵測到漂移
+   才重訓」與「每次都重訓」在操作上等價，僅節省 8 次中的 1 次。
+   <strong>此製程上，漂移觸發器不帶來任何成本節省。</strong></li>
+<li><strong>各政策可學習的失效樣本數差異極大</strong>（33 / 63 / 79）。在稀有正例情境下，
+   此為「訓練視窗應擴張而非滑動」的合理機制假設——
+   但本專案標示其為<strong>假設而非結論</strong>，因統計檢定無法證實。</li>
+</ol>
+<p><strong>若要回答此問題所需條件</strong>：更高的每視窗失效數，即更長的部署紀錄或更高
+不良率的製程。程式已寫成可直接指向任一時間戳資料集。</p>
+<hr />
+<h2 id="5-部署考量">5. 部署考量</h2>
+<table>
+<thead>
+<tr>
+<th>面向</th>
+<th>現況</th>
+<th>落地所需</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漂移監控</td>
+<td>PSI + KS 檢定 + 重訓觸發器（<code>common/drift.py</code>），SECOM 與 Bosch 皆已接上</td>
+<td>接上實際 MES／SPC 資料流，設定告警路由</td>
+</tr>
+<tr>
+<td>重訓練政策</td>
+<td>已模擬四種政策，結論為此資料無法分辨</td>
+<td>於實際產線資料重跑；建議優先驗證「擴張視窗」</td>
+</tr>
+<tr>
+<td>門檻管理</td>
+<td>由成本曲線推導，於驗證視窗選定後凍結</td>
+<td>成本矩陣需由財務／品保確認實際比例</td>
+</tr>
+<tr>
+<td>機率校準</td>
+<td><strong>尚未實作</strong></td>
+<td>成本曲線隱含假設輸出機率可信，上線前應加入 reliability curve 與 isotonic 校準</td>
+</tr>
+<tr>
+<td>不確定性估計</td>
+<td><strong>尚未實作</strong></td>
+<td>VM 應用建議加入預測區間，以「模型無把握者送實體量測」的選擇性量測策略運作</td>
+</tr>
+<tr>
+<td>模型監控</td>
+<td>離線分析</td>
+<td>需建立線上指標看板與版本管理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-誠實的限制">6. 誠實的限制</h2>
+<ol>
+<li><strong>資料量限制</strong>。SECOM 測試期僅 26 個不良樣本，隨機對照實驗顯示
+   <strong>PR-AUC 的相對標準差達 30.6%</strong>——低於此幅度的改善在本資料上不可觀測。
+   這也是本專案未追求 stacking／超參數微調的原因：<strong>量不出來的改善不應宣稱。</strong></li>
+<li><strong>Bosch 非半導體</strong>。方法可遷移，但零件與製程不同。</li>
+<li><strong>SECOM 感測器匿名</strong>。所建網路為資料驅動的相關性網路，<strong>非製程流程圖</strong>，
+   無法對應至實際製程步驟。</li>
+<li><strong>未使用競賽 magic feature</strong>。Bosch 公開解法多倚賴 <code>Id</code> 排序洩漏可達
+   MCC 0.4+，本專案刻意排除；報告數值為製程資料本身所能支撐的水準。</li>
+<li><strong>無設備預測性維護（PdM）</strong>。三份資料皆無設備故障事件標註，
+   若需此方向須另取資料集。</li>
+</ol>
+<hr />
+<h2 id="7-方法論上的核心主張">7. 方法論上的核心主張</h2>
+<p>本專案共有<strong>六處</strong>「第一眼結論與最終結論相反」，每一處的翻轉都不是靠更大的
+模型，而是靠多做一項診斷：</p>
+<table>
+<thead>
+<tr>
+<th>表面結論</th>
+<th>診斷方法</th>
+<th>實際結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>圖特徵使 MCC 提升 43%</td>
+<td>oracle 門檻</td>
+<td>樸素表格模型較佳，提升源於門檻運氣</td>
+</tr>
+<tr>
+<td>網路樞紐選特徵優於互資訊</td>
+<td><strong>隨機對照組</strong></td>
+<td>兩者皆未勝過隨機抽樣</td>
+</tr>
+<tr>
+<td>虛擬量測 R² 0.993</td>
+<td>分群內擬合</td>
+<td>主群內 R² 0.897</td>
+</tr>
+<tr>
+<td>誤差隨機台老化上升</td>
+<td>分層誤差表</td>
+<td>未上升，最磨損分位最準</td>
+</tr>
+<tr>
+<td>1D-CNN 為最佳模型</td>
+<td>保留測試集 + 種子離散度</td>
+<td>測試集表現最差</td>
+</tr>
+<tr>
+<td><strong>重訓練可修復漂移（本專案原主張）</strong></td>
+<td><strong>走步式部署模擬 + 配對檢定</strong></td>
+<td><strong>無政策勝過凍結；資料量不足以判定</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>最後一項推翻的是本專案自身的核心主張。<strong>已修正文件結論，而非保留未被
+證實的說法。</strong></p>
+</blockquote>
+<hr />
+<p><em>完整程式、資料取得腳本與所有輸出表格：</em>
+<em>https://github.com/JamesLeeCY/semiconductor-quality-ml</em>
+<em>線上簡報：https://jamesleecy.github.io/semiconductor-quality-ml/</em></p></section><section class="page" id="explainer"><h1 id="這個專案在做什麼-高中生也能讀懂的版本">這個專案在做什麼？—— 高中生也能讀懂的版本</h1>
 <blockquote>
 <p>這份文件用日常比喻解釋整個專案。所有專業名詞第一次出現時都會附上英文原文，
 方便你之後自己查資料。看完這份，你應該能跟別人解釋「這個專案在幹嘛、為什麼
@@ -265,7 +874,7 @@ station-graph centrality) transfer directly from fMRI functional-connectivity
 <li><a href="#3-三份資料三種不同的形狀">三份資料，三種不同的「形狀」</a></li>
 <li><a href="#4-八個核心觀念每個都有比喻">八個核心觀念（每個都有比喻）</a></li>
 <li><a href="#5-三個子專案的故事">三個子專案的故事</a></li>
-<li><a href="#6-最精彩的部分五次看起來對其實錯">最精彩的部分：五次「看起來對，其實錯」</a></li>
+<li><a href="#6-最精彩的部分六次看起來對其實錯">最精彩的部分：六次「看起來對，其實錯」</a></li>
 <li><a href="#7-這個專案真正想說的一句話">這個專案真正想說的一句話</a></li>
 <li><a href="#8-名詞小辭典">名詞小辭典</a></li>
 </ol>
@@ -528,9 +1137,10 @@ station-graph centrality) transfer directly from fMRI functional-connectivity
 限縮到單一路線家族（前提真正成立的地方）也只有 1.5 倍。相比之下，
 機器學習是 <strong>6.2 倍</strong>。</p>
 <hr />
-<h2 id="6-最精彩的部分五次看起來對其實錯">6. 最精彩的部分：五次「看起來對，其實錯」</h2>
+<h2 id="6-最精彩的部分六次看起來對其實錯">6. 最精彩的部分：六次「看起來對，其實錯」</h2>
 <p>這是整個專案最值得學的地方。<strong>每一次，第一眼的數字都指向一個結論；
 每一次，多做一個檢查就翻盤了。</strong></p>
+<p>而最後一次翻掉的,是<strong>這個專案自己原本的核心主張</strong>。</p>
 <h3 id="第一次圖特徵讓分數進步-43">第一次：圖特徵讓分數進步 43%？</h3>
 <p><strong>看起來</strong>：把流程圖的資訊加進模型後，MCC（Bosch 比賽的官方指標）從 0.069
 升到 0.099，進步 43%。而且「路徑風險」這個特徵在重要度排名<strong>第一</strong>，
@@ -610,7 +1220,71 @@ station-graph centrality) transfer directly from fMRI functional-connectivity
 這個製程的重訓練觸發條件，應該是「出現訓練時沒看過的操作條件」，
 而不是「機台用了多少小時」。</p>
 </blockquote>
-<h3 id="第五次1d-cnn-是最好的模型">第五次：1D-CNN 是最好的模型？</h3>
+<h3 id="第五次重新訓練可以救回效能這次推翻的是專案自己的主張">第五次：重新訓練可以救回效能？（這次推翻的是專案自己的主張）</h3>
+<p><strong>看起來</strong>：這是整個 SECOM 子專案的核心論點。既然資料在漂移,那就定期用新資料重新訓練——聽起來理所當然,而且我原本就是這樣寫在結論裡的。</p>
+<p><strong>多做的檢查</strong>:<strong>真的去模擬一次上線。</strong></p>
+<p>我寫了一個程式,讓模型「走過時間軸」:先用前 600 片晶圓訓練,然後把剩下的 967 片切成 8 個評估視窗,每個視窗都比較四種策略——</p>
+<ul>
+<li><strong>凍結</strong>:訓練一次就不動(一般專案的做法)</li>
+<li><strong>擴張視窗</strong>:每次都用「到目前為止的全部歷史」重訓</li>
+<li><strong>滑動視窗</strong>:每次只用「最近 600 片」重訓</li>
+<li><strong>觸發式</strong>:只在 PSI 偵測到漂移時才重訓(最貼近實務)</li>
+</ul>
+<p>而且每次重訓都要重新做全套——重選欄位、重算補值中位數、重新標準化、重訓模型、重選門檻。任何一個視窗都不准碰到它自己或之後的資料。</p>
+<p><strong>結果</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>PR-AUC</th>
+<th>重訓次數</th>
+<th>訓練集裡的失效數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>凍結</strong></td>
+<td><strong>0.093</strong></td>
+<td>0</td>
+<td>63 / 600 片</td>
+</tr>
+<tr>
+<td>觸發式</td>
+<td>0.088</td>
+<td>7</td>
+<td>79 / 1023 片</td>
+</tr>
+<tr>
+<td>擴張視窗</td>
+<td>0.088</td>
+<td>8</td>
+<td>79 / 1023 片</td>
+</tr>
+<tr>
+<td>滑動視窗</td>
+<td>0.054</td>
+<td>8</td>
+<td>33 / 600 片</td>
+</tr>
+</tbody>
+</table>
+<p><strong>沒有任何一種重訓策略贏過「什麼都不做」。</strong></p>
+<p><strong>然後我又抓到自己一次。</strong> 滑動視窗那個 0.054,比凍結低了 41%,看起來是個驚人的發現——「原來滑動視窗重訓有害!」但我去檢查這個差距是怎麼來的:</p>
+<blockquote>
+<p><strong>8 個視窗裡,單一個視窗就佔了 75% 的差距,而那個視窗只有 5 個失效樣本。</strong></p>
+</blockquote>
+<p>改成逐視窗配對比較(統計上正確的做法),滑動視窗是 3 勝 4 敗,<strong>p = 0.47</strong>;擴張與觸發是 2 勝 5 敗,<strong>p = 0.30</strong>。<strong>沒有一個接近顯著。</strong></p>
+<blockquote>
+<p><strong>比喻。</strong> 你和朋友猜拳 8 局,你贏 3 局輸 4 局。你能說「我猜拳比較差」嗎?不能——8 局根本分不出高下。但如果其中一局是賭 1000 元、其他局賭 10 元,把錢加總你會「輸很多」,看起來就像技術比較差。<strong>那不是技術差,那是樣本太少加上權重不均。</strong></p>
+</blockquote>
+<p><strong>所以最誠實的結論是:這份資料回答不了這個問題。</strong> 整個部署期只有 41 個失效樣本分散在 8 個視窗,根本沒有解析度去分辨四種策略的優劣。</p>
+<p><strong>我把子專案的結論改掉了,而不是留著那個沒被證實的主張。</strong></p>
+<p>不過這個實驗仍然確立了兩件事:</p>
+<ol>
+<li><strong>PSI 觸發器在 8 個視窗裡響了 7 次。</strong> 漂移太普遍,以致於「偵測到漂移才重訓」和「每次都重訓」在操作上根本沒差別——只省下 8 次裡的 1 次。<strong>這個觸發器在這個製程上省不了任何成本。</strong></li>
+<li><strong>四種策略「有多少失效樣本可以學」差很多</strong>:滑動視窗只有 33 個,凍結有 63 個,擴張有 79 個。這是一個對趨勢的合理解釋——在失效很罕見的情況下,<strong>訓練視窗應該用「擴張」而不是「滑動」,因為滑動會把模型最需要的失效樣本丟掉</strong>。但我在文件裡標明這是<strong>假設,不是結論</strong>,因為統計檢定證實不了它。</li>
+</ol>
+<h3 id="第六次1d-cnn-是最好的模型">第六次：1D-CNN 是最好的模型？</h3>
 <p><strong>看起來</strong>：我做了兩條路線的公平對比——一條是「人工設計特徵 + 樹模型」，
 另一條是「深度學習直接讀原始訊號」。1D-CNN 在<strong>驗證集</strong>上的 MSE 是 18.01，
 是<strong>所有模型裡最好的</strong>。</p>
@@ -680,9 +1354,11 @@ station-graph centrality) transfer directly from fMRI functional-connectivity
 </blockquote>
 <p>如果你把會變化的東西量出來、餵給模型，它就從「漂移」變成「特徵」。
 如果你沒量，它就會在你背後偷偷讓模型失效。</p>
-<p>而第二條主軸是：<strong>五次第一眼的結論都是錯的，而每一次，翻盤靠的都不是更大的
+<p>而第二條主軸是：<strong>六次第一眼的結論都是錯的，而每一次，翻盤靠的都不是更大的
 模型，而是多做一個檢查</strong>——一個 oracle 門檻、一組隨機對照、一次分群檢視、
-一張分層誤差表、一個真正的測試集。</p>
+一張分層誤差表、一個真正的測試集、一次配對統計檢定。</p>
+<p>其中最後一次翻掉的是專案自己的核心主張。<strong>能夠推翻自己、並且把修正後的版本
+寫進文件,比一開始就猜對更值得展示。</strong></p>
 <hr />
 <h2 id="8-名詞小辭典">8. 名詞小辭典</h2>
 <table>
@@ -844,6 +1520,32 @@ memorised a level, not a property.</p>
 a feature generator.</strong> Which is fine, because attribution is what the fab
 actually wants.</p>
 <hr />
+<h2 id="q-has-your-own-analysis-ever-proven-you-wrong">Q: Has your own analysis ever proven you wrong?</h2>
+<p>Yes, on this project's headline claim.</p>
+<p>I built the SECOM sub-project around the argument that under drift, a
+monitor-and-retrain loop matters more than model choice. Then I wrote the
+experiment that tests it: a walk-forward deployment simulation comparing four
+policies — frozen, expanding-window retrain, sliding-window retrain, and
+retrain-only-when-PSI-fires — at identical evaluation windows, refitting
+preprocessing, model and threshold on every retrain.</p>
+<p><strong>No policy beat leaving the model frozen.</strong></p>
+<p>The first pooled numbers looked dramatic in the other direction: sliding-window
+retraining scored 41% worse. I nearly had a finding. Then I checked how
+concentrated it was — <strong>one 121-wafer window with 5 failures carried 75% of
+that gap.</strong> Paired window by window, sliding is 3–4 against frozen with
+Wilcoxon p = 0.47; expanding and triggered are 2–5 with p = 0.30. Nothing is
+significant.</p>
+<p>So the reportable result is: <strong>this dataset cannot answer the question.</strong> 41
+failures across 8 windows does not resolve four policies. I rewrote the
+sub-project's conclusion rather than keeping the claim the experiment failed
+to support.</p>
+<p>Two things it <em>did</em> establish. The PSI trigger fires in 7 of 8 windows, so at
+a 10% action threshold "retrain when drift is detected" is operationally the
+same as "retrain always" — the trigger buys no economy here. And the policies
+differ hugely in how many failures they train on (33 sliding / 63 frozen / 79
+expanding), which is a plausible mechanism for the trend and an argument for
+growing the window rather than sliding it — but I label it a hypothesis,
+because the test can't confirm it.</p>
 <h2 id="q-why-not-accuracy">Q: Why not accuracy?</h2>
 <p>At SECOM's 6.6% fail rate, "all pass" scores 93%. At Bosch's 0.58%, it scores
 99.4%. I report PR-AUC (threshold-free ranking), MCC (Bosch's official
@@ -894,7 +1596,11 @@ values, scalers, target encodings — fit on data the model shouldn't see.</p>
 </tr>
 <tr>
 <td>Headline</td>
-<td>Drift dominates: 55–66% of sensors exceed PSI 0.25 in every test segment; retraining trigger fires in all three</td>
+<td>Drift dominates: 55–66% of sensors exceed PSI 0.25 in every test segment; the retraining trigger fires in all three</td>
+</tr>
+<tr>
+<td>Deployment sim</td>
+<td>Four retraining policies, walk-forward: <strong>none beats frozen</strong>, and the dataset lacks the resolution to separate them (p = 0.30–0.47)</td>
 </tr>
 </tbody>
 </table>
@@ -1009,8 +1715,11 @@ through them. My numbers are what the process data actually supports.</p>
 <hr />
 <h2 id="q-what-would-you-do-differently-with-more-time">Q: What would you do differently with more time?</h2>
 <ol>
-<li><strong>SECOM</strong>: rolling retraining rather than a single train/test cut — the
-   drift analysis says that is where the gains are, not in model class.</li>
+<li><strong>SECOM</strong>: the retraining simulation is under-powered, not inconclusive by
+   nature. I would re-point it at a dataset with more failures per window —
+   the code takes any timestamped frame — and add a prevalence-shift
+   correction, since the model trains at 10.5% fail rate and is scored at
+   4.2%.</li>
 <li><strong>Bosch</strong>: use raw per-feature measurements instead of per-station
    aggregates for the tabular baseline; the aggregation was a memory
    decision and it costs signal.</li>
@@ -1056,8 +1765,12 @@ the model itself has gone stale</strong>.</p>
 <li><strong>Drift monitoring</strong> — PSI of each test segment against the training
    window, with a retraining trigger (<code>figures/drift_psi_segments.png</code>).</li>
 </ol>
-<p>Run it: <code>python 01_secom/download_data.py &amp;&amp; python 01_secom/run_pipeline.py</code>
-(tables land in <code>outputs/</code>).</p>
+<p>Run it:</p>
+<pre><code class="language-bash">python 01_secom/download_data.py &amp;&amp; python 01_secom/run_pipeline.py
+python 01_secom/sensor_network.py      # correlation network + feature selection
+python 01_secom/rolling_retrain.py     # deployment simulation, ~12 min
+</code></pre>
+<p>Tables land in <code>outputs/</code>.</p>
 <h2 id="results-test-period-oct-2008">Results (test period, Oct 2008)</h2>
 <table>
 <thead>
@@ -1127,16 +1840,91 @@ exactly why</strong>. Two independent drifts are visible over the 3-month span:<
   PSI 0.25 (the "action" band) against the training window, and the
   retraining trigger fires in every one (<code>outputs/drift_segments.csv</code>).</li>
 </ul>
-<p>That is the production-ML lesson this sub-project is built around:</p>
+<p>Most published SECOM scores use random splits (future leaks into train) and
+SMOTE applied outside CV. Under an honest temporal split the problem is much
+harder — the gap between the two <em>is</em> the leakage.</p>
+<p>The obvious next move is a monitor-and-retrain loop, and this sub-project
+originally claimed one would dominate any single model choice. That claim is
+now tested below, and it did not survive.</p>
+<h2 id="does-retraining-actually-help-measured-not-assumed">Does retraining actually help? Measured, not assumed</h2>
+<p><a href="../01_secom/rolling_retrain.py">rolling_retrain.py</a> simulates deployment: train on the
+first 600 wafers, then walk forward through 8 evaluation windows of ~120
+wafers, comparing four policies at identical windows. Every retrain refits
+the column selection, imputation medians, scaler, model and decision
+threshold — nothing at window <em>w</em> may touch data from <em>w</em> onward.</p>
+<p><img alt="rolling retraining" src="../01_secom/figures/rolling_retrain.png" /></p>
+<table>
+<thead>
+<tr>
+<th>policy</th>
+<th>PR-AUC (pooled)</th>
+<th>capture@20%</th>
+<th>retrains</th>
+<th>failures in training block</th>
+<th>vs frozen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>frozen</strong> (train once, never again)</td>
+<td><strong>0.093</strong></td>
+<td>0.346</td>
+<td>0</td>
+<td>63 of 600</td>
+<td>—</td>
+</tr>
+<tr>
+<td>triggered (retrain on all history when PSI fires)</td>
+<td>0.088</td>
+<td>0.337</td>
+<td>7</td>
+<td>79 of 1023</td>
+<td>−4.6%</td>
+</tr>
+<tr>
+<td>expanding (retrain on all history every window)</td>
+<td>0.088</td>
+<td>0.337</td>
+<td>8</td>
+<td>79 of 1023</td>
+<td>−4.6%</td>
+</tr>
+<tr>
+<td>sliding (retrain on the most recent 600)</td>
+<td>0.054</td>
+<td>0.224</td>
+<td>8</td>
+<td>33 of 600</td>
+<td>−41.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No retraining policy beats leaving the model frozen.</strong> And the −41% on the
+sliding window is <em>not</em> a finding — it is an artefact of pooling. Window 2
+alone accounts for <strong>75%</strong> of that gap and contains <strong>5 failures</strong>. Compared
+window by window with seeds averaged, sliding is 3–4 against frozen with
+<strong>Wilcoxon p = 0.47</strong>; expanding and triggered are 2–5 with <strong>p = 0.30</strong>.
+Nothing here is significant (<code>outputs/rolling_retrain_paired_test.csv</code>).</p>
+<p>The honest conclusion is that <strong>SECOM cannot answer the retraining question</strong>.
+The deployment period holds 41 failures spread across 8 windows; that is not
+enough resolution to separate four policies. Reporting the pooled −41% as
+"retraining hurts" would have been exactly the mistake this repo keeps
+catching elsewhere.</p>
+<p>Two things the experiment <em>does</em> establish:</p>
 <ul>
-<li>Most published SECOM scores use random splits (future leaks into train)
-  and SMOTE applied outside CV. Under an honest temporal split the problem
-  is much harder — the gap between the two <em>is</em> the leakage.</li>
-<li>The deliverable is therefore not one AUC but a <strong>monitor + trigger
-  loop</strong>: PSI per segment → trigger when &gt;10% of sensors are in the action
-  band → retrain on a rolling window. Under drift this dominates any
-  one-shot model choice.</li>
+<li><strong>The PSI trigger fires in 7 of 8 windows.</strong> At a 10% action-band
+  threshold the drift is so pervasive that "retrain when drift is detected"
+  is operationally identical to "retrain every time" — it saves one retrain
+  out of eight. A drift trigger buys no economy on this process.</li>
+<li><strong>The policies differ enormously in how many failures they get to learn
+  from</strong> — 33 (sliding) vs 63 (frozen) vs 79 (expanding). That is a
+  plausible mechanism for the trend, and it suggests that under a rare
+  positive class you should <em>grow</em> the training window rather than slide it.
+  It is a hypothesis, not a result: the paired test cannot confirm it here.</li>
 </ul>
+<p><strong>What would answer the question:</strong> more failures per window. Either a longer
+deployment record or a process with a higher fail rate. The experiment is
+written to be re-pointed at either.</p>
 <h2 id="decision-guidance-explainability-actionability">Decision guidance (explainability → actionability)</h2>
 <ul>
 <li>With FN:FP = 100:1 at 6% prevalence, "inspect everything" is the cost

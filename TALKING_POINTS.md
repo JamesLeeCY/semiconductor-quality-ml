@@ -44,6 +44,39 @@ actually wants.
 
 ---
 
+## Q: Has your own analysis ever proven you wrong?
+
+Yes, on this project's headline claim.
+
+I built the SECOM sub-project around the argument that under drift, a
+monitor-and-retrain loop matters more than model choice. Then I wrote the
+experiment that tests it: a walk-forward deployment simulation comparing four
+policies — frozen, expanding-window retrain, sliding-window retrain, and
+retrain-only-when-PSI-fires — at identical evaluation windows, refitting
+preprocessing, model and threshold on every retrain.
+
+**No policy beat leaving the model frozen.**
+
+The first pooled numbers looked dramatic in the other direction: sliding-window
+retraining scored 41% worse. I nearly had a finding. Then I checked how
+concentrated it was — **one 121-wafer window with 5 failures carried 75% of
+that gap.** Paired window by window, sliding is 3–4 against frozen with
+Wilcoxon p = 0.47; expanding and triggered are 2–5 with p = 0.30. Nothing is
+significant.
+
+So the reportable result is: **this dataset cannot answer the question.** 41
+failures across 8 windows does not resolve four policies. I rewrote the
+sub-project's conclusion rather than keeping the claim the experiment failed
+to support.
+
+Two things it *did* establish. The PSI trigger fires in 7 of 8 windows, so at
+a 10% action threshold "retrain when drift is detected" is operationally the
+same as "retrain always" — the trigger buys no economy here. And the policies
+differ hugely in how many failures they train on (33 sliding / 63 frozen / 79
+expanding), which is a plausible mechanism for the trend and an argument for
+growing the window rather than sliding it — but I label it a hypothesis,
+because the test can't confirm it.
+
 ## Q: Why not accuracy?
 
 At SECOM's 6.6% fail rate, "all pass" scores 93%. At Bosch's 0.58%, it scores
@@ -86,7 +119,8 @@ PHM CMP scores R² = 0.993, which should make anyone suspicious. Three checks:
 | Data | 1,567 wafers × 590 sensors, 6.6% fail, 3 months of timestamps |
 | SPC baseline | Hotelling T² on PCA scores: recall 0.08 at 11% false alarms |
 | Best model | L1 logistic PR-AUC 0.085 (random = 0.055); XGBoost capture@20% 0.27 |
-| Headline | Drift dominates: 55–66% of sensors exceed PSI 0.25 in every test segment; retraining trigger fires in all three |
+| Headline | Drift dominates: 55–66% of sensors exceed PSI 0.25 in every test segment; the retraining trigger fires in all three |
+| Deployment sim | Four retraining policies, walk-forward: **none beats frozen**, and the dataset lacks the resolution to separate them (p = 0.30–0.47) |
 
 **Talking point — why the SPC baseline matters.** A fab engineer's first
 instinct is a control chart. T² catches 8% of failures at 11% false alarms,
@@ -175,8 +209,11 @@ through them. My numbers are what the process data actually supports.
 
 ## Q: What would you do differently with more time?
 
-1. **SECOM**: rolling retraining rather than a single train/test cut — the
-   drift analysis says that is where the gains are, not in model class.
+1. **SECOM**: the retraining simulation is under-powered, not inconclusive by
+   nature. I would re-point it at a dataset with more failures per window —
+   the code takes any timestamped frame — and add a prevalence-shift
+   correction, since the model trains at 10.5% fail rate and is scored at
+   4.2%.
 2. **Bosch**: use raw per-feature measurements instead of per-station
    aggregates for the tabular baseline; the aggregation was a memory
    decision and it costs signal.

@@ -31,8 +31,15 @@ Narrative order: problem → cost → method → decision. Never data → model 
 7. **Drift monitoring** — PSI of each test segment against the training
    window, with a retraining trigger (`figures/drift_psi_segments.png`).
 
-Run it: `python 01_secom/download_data.py && python 01_secom/run_pipeline.py`
-(tables land in `outputs/`).
+Run it:
+
+```bash
+python 01_secom/download_data.py && python 01_secom/run_pipeline.py
+python 01_secom/sensor_network.py      # correlation network + feature selection
+python 01_secom/rolling_retrain.py     # deployment simulation, ~12 min
+```
+
+Tables land in `outputs/`.
 
 ## Results (test period, Oct 2008)
 
@@ -60,15 +67,59 @@ exactly why**. Two independent drifts are visible over the 3-month span:
   PSI 0.25 (the "action" band) against the training window, and the
   retraining trigger fires in every one (`outputs/drift_segments.csv`).
 
-That is the production-ML lesson this sub-project is built around:
+Most published SECOM scores use random splits (future leaks into train) and
+SMOTE applied outside CV. Under an honest temporal split the problem is much
+harder — the gap between the two *is* the leakage.
 
-- Most published SECOM scores use random splits (future leaks into train)
-  and SMOTE applied outside CV. Under an honest temporal split the problem
-  is much harder — the gap between the two *is* the leakage.
-- The deliverable is therefore not one AUC but a **monitor + trigger
-  loop**: PSI per segment → trigger when >10% of sensors are in the action
-  band → retrain on a rolling window. Under drift this dominates any
-  one-shot model choice.
+The obvious next move is a monitor-and-retrain loop, and this sub-project
+originally claimed one would dominate any single model choice. That claim is
+now tested below, and it did not survive.
+
+## Does retraining actually help? Measured, not assumed
+
+[rolling_retrain.py](rolling_retrain.py) simulates deployment: train on the
+first 600 wafers, then walk forward through 8 evaluation windows of ~120
+wafers, comparing four policies at identical windows. Every retrain refits
+the column selection, imputation medians, scaler, model and decision
+threshold — nothing at window *w* may touch data from *w* onward.
+
+![rolling retraining](figures/rolling_retrain.png)
+
+| policy | PR-AUC (pooled) | capture@20% | retrains | failures in training block | vs frozen |
+|---|---|---|---|---|---|
+| **frozen** (train once, never again) | **0.093** | 0.346 | 0 | 63 of 600 | — |
+| triggered (retrain on all history when PSI fires) | 0.088 | 0.337 | 7 | 79 of 1023 | −4.6% |
+| expanding (retrain on all history every window) | 0.088 | 0.337 | 8 | 79 of 1023 | −4.6% |
+| sliding (retrain on the most recent 600) | 0.054 | 0.224 | 8 | 33 of 600 | −41.3% |
+
+**No retraining policy beats leaving the model frozen.** And the −41% on the
+sliding window is *not* a finding — it is an artefact of pooling. Window 2
+alone accounts for **75%** of that gap and contains **5 failures**. Compared
+window by window with seeds averaged, sliding is 3–4 against frozen with
+**Wilcoxon p = 0.47**; expanding and triggered are 2–5 with **p = 0.30**.
+Nothing here is significant (`outputs/rolling_retrain_paired_test.csv`).
+
+The honest conclusion is that **SECOM cannot answer the retraining question**.
+The deployment period holds 41 failures spread across 8 windows; that is not
+enough resolution to separate four policies. Reporting the pooled −41% as
+"retraining hurts" would have been exactly the mistake this repo keeps
+catching elsewhere.
+
+Two things the experiment *does* establish:
+
+- **The PSI trigger fires in 7 of 8 windows.** At a 10% action-band
+  threshold the drift is so pervasive that "retrain when drift is detected"
+  is operationally identical to "retrain every time" — it saves one retrain
+  out of eight. A drift trigger buys no economy on this process.
+- **The policies differ enormously in how many failures they get to learn
+  from** — 33 (sliding) vs 63 (frozen) vs 79 (expanding). That is a
+  plausible mechanism for the trend, and it suggests that under a rare
+  positive class you should *grow* the training window rather than slide it.
+  It is a hypothesis, not a result: the paired test cannot confirm it here.
+
+**What would answer the question:** more failures per window. Either a longer
+deployment record or a process with a higher fail rate. The experiment is
+written to be re-pointed at either.
 
 ## Decision guidance (explainability → actionability)
 

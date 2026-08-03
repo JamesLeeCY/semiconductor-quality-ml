@@ -104,7 +104,9 @@
       <h2>SECOM — no</h2>
       <p>Weekly fail rate falls <strong>23% → 1–5%</strong> over three months.
       55–66% of sensors exceed the PSI action threshold in every test segment.
-      The retraining trigger fires immediately.</p>
+      And a walk-forward simulation shows <strong>no retraining policy beats
+      leaving the model frozen</strong> — detecting drift is not the same as
+      being able to fix it.</p>
     </div>
     <div>
       <h2>Bosch — no, seductively</h2>
@@ -181,6 +183,49 @@
         alt="PR-AUC and capture@20% against number of features for three selection methods">
       <figcaption>Grey band = ±1 sd across 10 random subsets. It swallows both
       principled methods.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">L1 · SECOM · testing my own claim</div>
+  <h1>I argued retraining would fix the drift. Then I measured it.</h1>
+  <div class="cols">
+    <div>
+      <p>This sub-project was built around the argument that under drift, a
+      monitor-and-retrain loop matters more than model choice. So I wrote the
+      experiment that tests it: walk forward through the wafer stream, compare
+      four policies at identical windows, refit preprocessing, model and
+      threshold on every retrain.</p>
+      <table>
+        <tr><th>policy</th><th class="num">PR-AUC</th><th class="num">retrains</th>
+            <th class="num">fails in train</th><th class="num">p vs frozen</th></tr>
+        <tr><td><strong>frozen</strong></td><td class="num win">0.093</td>
+            <td class="num">0</td><td class="num">63</td><td class="num">—</td></tr>
+        <tr><td>triggered (PSI fires)</td><td class="num">0.088</td>
+            <td class="num">7</td><td class="num">79</td><td class="num">0.30</td></tr>
+        <tr><td>expanding</td><td class="num">0.088</td><td class="num">8</td>
+            <td class="num">79</td><td class="num">0.30</td></tr>
+        <tr><td>sliding</td><td class="num">0.054</td><td class="num">8</td>
+            <td class="num">33</td><td class="num">0.47</td></tr>
+      </table>
+      <p><strong>No policy beat frozen.</strong> And that −41% on sliding is not
+      a finding — <strong>one window with 5 failures carries 75% of it.</strong>
+      Paired window by window: 3–4, p = 0.47.</p>
+      <div class="note">The reportable result is that <strong>this dataset
+      cannot answer the question</strong> — 41 failures across 8 windows will
+      not separate four policies. I rewrote the sub-project's conclusion
+      rather than keep a claim the experiment failed to support.</div>
+      <p>What it <em>did</em> establish: the PSI trigger fires in 7 of 8
+      windows, so "retrain when drift is detected" is operationally the same
+      as "retrain always" — the trigger buys no economy here.</p>
+    </div>
+    <div>
+      <figure><img src="../01_secom/figures/rolling_retrain.png"
+        alt="Per-window performance, pooled comparison with p-values, and failures per training block for four retraining policies">
+      <figcaption>Left: window 2 is the whole story. Middle: error bars
+      overlap and no p clears 0.30. Right: the untested mechanism —
+      33 vs 63 vs 79 failures to learn from.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -477,9 +522,13 @@
         <tr><td>virtual metrology R² 0.993</td><td>within-cluster fit</td></tr>
         <tr><td>error grows with tool wear</td><td>stratified error table</td></tr>
         <tr><td>the 1D-CNN is the best model</td><td>held-out test + seed spread</td></tr>
+        <tr><td>sliding retrain is 41% worse</td><td>paired Wilcoxon per window</td></tr>
+        <tr><td><em>retraining fixes drift</em> — my own claim</td>
+            <td>walk-forward simulation</td></tr>
       </table>
       <p>Each cost one extra diagnostic. None of them needed a bigger model.
-      That is the habit I would bring to a yield team.</p>
+      The last one cost me my own headline claim, which I rewrote rather than
+      defended. That is the habit I would bring to a yield team.</p>
       <div class="note">Cross-domain note, kept short: the network analyses
       come from fMRI functional connectivity — correlate channels, threshold,
       rank by degree centrality. Same mathematics, different network. The

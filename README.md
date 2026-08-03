@@ -15,7 +15,10 @@ follow data structure**, not fashion.
 All three ask the same question in the end — *does what I learned still hold
 next month?* — and they answer it differently, which is the actual thesis:
 
-- **SECOM**: no. Both the labels and the features move; monitoring beats model choice.
+- **SECOM**: no. Both the labels and the features move. But a walk-forward
+  deployment simulation shows **no retraining policy beats leaving the model
+  frozen** — and says why: 41 failures across 8 windows cannot resolve four
+  policies. Detecting drift is not the same as being able to fix it.
 - **Bosch**: no, and seductively so. A path's historical fail rate ranks first
   by feature importance and still degrades out-of-time ranking (Spearman ρ =
   0.09 between train and test windows).
@@ -26,7 +29,9 @@ next month?* — and they answer it differently, which is the actual thesis:
 Drift is not automatic. It is what happens to the part of the process you
 did not measure.
 
-## The second thread: four times the obvious reading was wrong
+## The second thread: six times the obvious reading was wrong
+
+Including, at the bottom of the table, this repo's own headline claim.
 
 Each sub-project has a place where the numbers said one thing and a single
 extra diagnostic said another. Those diagnostics are the actual work.
@@ -38,6 +43,8 @@ extra diagnostic said another. Those diagnostics are the actual work.
 | CMP virtual metrology reaches R² 0.993 | Fit **within the main MRR cluster** | R² 0.897 — the bimodal label distribution was inflating it |
 | Model error grows as CMP tooling wears | Error **stratified by wear quartile** | It does not; the most-worn quartile is the most accurate |
 | The 1D-CNN is the best CMP model (best validation MSE of all) | **Held-out test** + seed spread | Worst test MSE of any non-baseline model; 49% swing across seeds |
+| Sliding-window retraining is 41% worse than frozen (pooled PR-AUC) | **Paired per-window Wilcoxon** | One window with 5 failures carries 75% of that gap; window-by-window it is 3–4, p = 0.47. Nothing is significant |
+| Retraining under drift will recover performance — this repo's own original claim | **Walk-forward simulation of four policies** | It does not, measurably. The dataset cannot resolve the question, and saying so beats picking the flattering number |
 
 ## Reading order
 
@@ -48,7 +55,8 @@ extra diagnostic said another. Those diagnostics are the actual work.
 | [▶ 10-minute deck](https://jamesleecy.github.io/semiconductor-quality-ml/slides/interview_deck.html) | 12 slides; arrow keys to navigate, `P` to print |
 | [📄 Full report](https://jamesleecy.github.io/semiconductor-quality-ml/reports/index.html) | all six write-ups, figures and tables in one page |
 | [TALKING_POINTS.md](TALKING_POINTS.md) | interview index, every claim traced to a script |
-| [白話技術文件](docs/白話技術文件.md) | plain-language explainer in Traditional Chinese — the whole project explained with everyday analogies, no prior ML knowledge assumed |
+| [產業技術報告](docs/產業技術報告.md) | technical report in Traditional Chinese for process/yield engineers and manufacturing DS teams — results, deployment considerations and limitations |
+| [白話技術文件](docs/白話技術文件.md) | plain-language explainer in Traditional Chinese — everyday analogies, no prior ML knowledge assumed |
 
 Those two HTML pages are served by GitHub Pages, so the links render as
 pages rather than source. `python build_report.py` regenerates the report
